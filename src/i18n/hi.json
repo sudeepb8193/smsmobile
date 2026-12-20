@@ -1,0 +1,20 @@
+{
+  "common": {
+    "appName": "सैलूनफ्लो प्रो",
+    "loading": "लोड हो रहा है...",
+    "retry": "पुनः प्रयास करें",
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "signOut": "साइन आउट",
+    "offlineBanner": "आप ऑफ़लाइन हैं। कनेक्शन वापस आने तक बदलाव सिंक नहीं हो सकते।"
+  },
+  "auth": {
+    "restoringSession": "आपका सत्र बहाल किया जा रहा है...",
+    "signInTitle": "साइन इन",
+    "registerTitle": "खाता बनाएं",
+    "forgotPasswordTitle": "पासवर्ड रीसेट",
+    "verifyOtpTitle": "कोड सत्यापित करें",
+    "unauthorizedTitle": "पहुंच प्रतिबंधित",
+    "unauthorizedMessage": "आपकी भूमिका या शाखा अनुमति इस अनुभाग तक पहुंच की अनुमति नहीं देती है।"
+  }
+}

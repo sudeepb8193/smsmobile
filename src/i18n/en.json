@@ -1,0 +1,20 @@
+{
+  "common": {
+    "appName": "SalonFlow Pro",
+    "loading": "Loading...",
+    "retry": "Try Again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "signOut": "Sign Out",
+    "offlineBanner": "You are offline. Changes may not sync until connection is restored."
+  },
+  "auth": {
+    "restoringSession": "Restoring your session...",
+    "signInTitle": "Sign In",
+    "registerTitle": "Create Account",
+    "forgotPasswordTitle": "Password Recovery",
+    "verifyOtpTitle": "Verify Code",
+    "unauthorizedTitle": "Access Restricted",
+    "unauthorizedMessage": "Your role or branch assignment does not allow access to this section."
+  }
+}
