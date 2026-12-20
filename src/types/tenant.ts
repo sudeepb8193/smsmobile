@@ -54,3 +54,16 @@ export type AccentColorKey =
   | 'rose'
   | 'cyan'
   | 'coral';
+
+export type ThemeAccentSelection = AccentColorKey | 'custom';
+
+export type ThemeFontFamilyKey =
+  | 'Inter'
+  | 'Roboto'
+  | 'Outfit'
+  | 'Plus Jakarta Sans'
+  | 'SF Pro';
+
+export type ThemeBorderRadiusOption = 4 | 8 | 12 | 16;
+
+export type ThemeDensity = 'relaxed' | 'standard' | 'tight';

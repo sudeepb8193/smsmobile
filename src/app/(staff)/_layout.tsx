@@ -26,6 +26,8 @@ export default function StaffLayout() {
         <Stack.Screen name="roles/[roleId]/permissions" />
         <Stack.Screen name="roles/permissions" />
         <Stack.Screen name="roles/staff-overrides" />
+        <Stack.Screen name="users/index" />
+        <Stack.Screen name="users/[id]/index" />
       </Stack>
     </StaffProtectedGate>
   );

@@ -12,6 +12,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useBranchStore } from '@/store/branchStore';
 import { useUiStore } from '@/store/uiStore';
 import { SMSToast } from '@/components/feedback';
+import { ThemeSettingsModal } from '@/features/theme-customizer';
 import { useTheme, useToast } from '@/hooks';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -47,6 +48,7 @@ function ThemeStatusAndToastHost({ children }: { children: ReactNode }) {
     <>
       <StatusBar style={theme.isDark ? 'light' : 'dark'} />
       {children}
+      <ThemeSettingsModal />
       <SMSToast
         visible={Boolean(currentToast)}
         message={currentToast?.message ?? ''}
@@ -62,6 +64,12 @@ function ThemeStatusAndToastHost({ children }: { children: ReactNode }) {
 export function AppProviders({ children }: { children: ReactNode }) {
   const themeMode = useUiStore((s) => s.themeMode);
   const accentColor = useUiStore((s) => s.accentColor);
+  const customColor = useUiStore((s) => s.customColor);
+  const fontFamily = useUiStore((s) => s.fontFamily);
+  const borderRadius = useUiStore((s) => s.borderRadius);
+  const density = useUiStore((s) => s.density);
+  const smoothAnimations = useUiStore((s) => s.smoothAnimations);
+  const boldFocusRings = useUiStore((s) => s.boldFocusRings);
   const status = useAuthStore((s) => s.status);
   const restoreSession = useAuthStore((s) => s.restoreSession);
 
@@ -79,7 +87,16 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
-          <SmsThemeProvider mode={themeMode} accent={accentColor}>
+          <SmsThemeProvider
+            mode={themeMode}
+            accent={accentColor}
+            customColor={customColor}
+            fontFamily={fontFamily}
+            borderRadius={borderRadius}
+            density={density}
+            smoothAnimations={smoothAnimations}
+            boldFocusRings={boldFocusRings}
+          >
             <ThemeStatusAndToastHost>{children}</ThemeStatusAndToastHost>
           </SmsThemeProvider>
         </QueryClientProvider>

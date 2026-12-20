@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { Info, KeyRound, ShieldAlert } from 'lucide-react-native';
 import { useAuth } from '@/hooks';
 import { useSmsTheme } from '@/theme';
@@ -183,7 +183,7 @@ export function NotFoundScreen() {
         title="Route Not Found"
         description="The requested screen does not exist."
         actionLabel="Go Home"
-        onAction={() => router.replace('/')}
+        onAction={() => router.replace('/' as unknown as Href)}
       />
     </SMSScreen>
   );

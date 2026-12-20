@@ -33,6 +33,26 @@ export const API_ENDPOINTS = {
     BLOCKERS: (id: string) => `/branches/${id}/blockers`,
     COPY_SETTINGS: (id: string) => `/branches/${id}/copy-settings`,
   },
+  USERS: {
+    LIST: '/users',
+    BY_ID: (id: string) => `/users/${id}`,
+    INVITE: '/users/invite',
+    RESEND_INVITE: (id: string) => `/users/${id}/resend-invite`,
+    VERIFY_INVITE: '/users/verify-invite',
+    ACCEPT_INVITE: '/users/accept-invite',
+    UPDATE: (id: string) => `/users/${id}`,
+    STATUS: (id: string) => `/users/${id}/status`,
+    DELETE: (id: string) => `/users/${id}`,
+    AVAILABLE_ROLES: '/users/available-roles',
+    ROLES: (id: string) => `/users/${id}/roles`,
+    SET_PRIMARY_ROLE: (userId: string, roleId: string) =>
+      `/users/${userId}/roles/${roleId}/primary`,
+    ROLE_REMOVAL_IMPACT: (userId: string, roleId: string) =>
+      `/users/${userId}/roles/${roleId}/impact`,
+    REMOVE_ROLE: (userId: string, roleId: string) => `/users/${userId}/roles/${roleId}`,
+    BULK_ASSIGN_ROLE: '/users/bulk-assign-role',
+    EFFECTIVE_PERMISSIONS: (id: string) => `/users/${id}/effective-permissions`,
+  },
   ROLES: {
     LIST: '/api/roles',
     CREATE: '/api/roles',

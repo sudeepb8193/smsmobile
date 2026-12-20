@@ -56,4 +56,17 @@ export const queryKeys = {
     effective: (staffId: string) =>
       [...queryKeys.staffOverrides.all, 'effective', staffId] as const,
   },
+  users: {
+    all: ['users'] as const,
+    list: (orgId?: string | null, filters?: Record<string, unknown>) =>
+      [...queryKeys.users.all, 'list', orgId ?? 'default', filters ?? {}] as const,
+    detail: (orgId?: string | null, userId?: string | null) =>
+      [...queryKeys.users.all, 'detail', orgId ?? 'default', userId ?? 'none'] as const,
+    rolesDetail: (orgId?: string | null, userId?: string | null) =>
+      [...queryKeys.users.all, 'rolesDetail', orgId ?? 'default', userId ?? 'none'] as const,
+    availableRoles: (orgId?: string | null) =>
+      [...queryKeys.users.all, 'availableRoles', orgId ?? 'default'] as const,
+    removalImpact: (userId: string, roleId: string) =>
+      [...queryKeys.users.all, 'removalImpact', userId, roleId] as const,
+  },
 } as const;

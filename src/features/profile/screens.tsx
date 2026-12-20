@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Palette } from 'lucide-react-native';
 import { useAuth, useTheme } from '@/hooks';
 import { SMSAvatar, SMSButton, SMSSwitch } from '@/components/ui';
 import { FeaturePlaceholderScreen } from '@/features/auth';
@@ -7,7 +8,7 @@ import { FeaturePlaceholderScreen } from '@/features/auth';
 export function CustomerProfileScreen() {
   const router = useRouter();
   const { user, logout } = useAuth();
-  const { themeMode, toggleThemeMode } = useTheme();
+  const { theme, themeMode, toggleThemeMode, openThemeModal } = useTheme();
 
   return (
     <FeaturePlaceholderScreen
@@ -23,6 +24,14 @@ export function CustomerProfileScreen() {
           description="Switch between light salon and obsidian dark themes"
           value={themeMode === 'dark'}
           onValueChange={toggleThemeMode}
+        />
+        <SMSButton
+          testID="customer-customize-theme-btn"
+          title="Customize App Theme"
+          variant="secondary"
+          leftIcon={<Palette size={16} color={theme.colors.primary} />}
+          onPress={openThemeModal}
+          fullWidth
         />
         <SMSButton
           title="Sign Out"
