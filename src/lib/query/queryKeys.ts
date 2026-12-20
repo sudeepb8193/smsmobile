@@ -69,4 +69,177 @@ export const queryKeys = {
     removalImpact: (userId: string, roleId: string) =>
       [...queryKeys.users.all, 'removalImpact', userId, roleId] as const,
   },
+  staff: {
+    all: ['staff'] as const,
+    list: (orgId?: string | null, filters?: Record<string, unknown>) =>
+      [...queryKeys.staff.all, 'list', orgId ?? 'default', filters ?? {}] as const,
+    detail: (orgId?: string | null, staffId?: string | null) =>
+      [...queryKeys.staff.all, 'detail', orgId ?? 'default', staffId ?? 'none'] as const,
+    me: (orgId?: string | null) =>
+      [...queryKeys.staff.all, 'me', orgId ?? 'default'] as const,
+  },
+  staffDesignation: {
+    all: ['staffDesignation'] as const,
+    tab: (
+      tab: string,
+      staffId: string,
+      orgId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      extra
+        ? ([...queryKeys.staffDesignation.all, tab, staffId, orgId ?? 'default', extra] as const)
+        : ([...queryKeys.staffDesignation.all, tab, staffId, orgId ?? 'default'] as const),
+  },
+  staffScheduling: {
+    all: ['staffScheduling'] as const,
+    tab: (
+      tab: string,
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      extra
+        ? ([
+            ...queryKeys.staffScheduling.all,
+            tab,
+            orgId ?? 'default',
+            branchId ?? 'all',
+            extra,
+          ] as const)
+        : ([
+            ...queryKeys.staffScheduling.all,
+            tab,
+            orgId ?? 'default',
+            branchId ?? 'all',
+          ] as const),
+    staffSchedule: (staffId: string, orgId?: string | null, date?: string) =>
+      [
+        ...queryKeys.staffScheduling.all,
+        'staffSchedule',
+        staffId,
+        orgId ?? 'default',
+        date ?? 'current',
+      ] as const,
+  },
+  staffAttendance: {
+    all: ['staffAttendance'] as const,
+    tab: (
+      tab: string,
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      extra
+        ? ([
+            ...queryKeys.staffAttendance.all,
+            tab,
+            orgId ?? 'default',
+            branchId ?? 'all',
+            extra,
+          ] as const)
+        : ([
+            ...queryKeys.staffAttendance.all,
+            tab,
+            orgId ?? 'default',
+            branchId ?? 'all',
+          ] as const),
+  },
+  staffLeave: {
+    all: ['staffLeave'] as const,
+    types: (orgId?: string | null, extra?: Record<string, unknown>) =>
+      [...queryKeys.staffLeave.all, 'types', orgId ?? 'default', extra ?? {}] as const,
+    balances: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'balances',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+    myBalances: (orgId?: string | null, extra?: Record<string, unknown>) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'myBalances',
+        orgId ?? 'default',
+        extra ?? {},
+      ] as const,
+    transactions: (orgId?: string | null, extra?: Record<string, unknown>) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'transactions',
+        orgId ?? 'default',
+        extra ?? {},
+      ] as const,
+    requests: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'requests',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+    myRequests: (orgId?: string | null, extra?: Record<string, unknown>) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'myRequests',
+        orgId ?? 'default',
+        extra ?? {},
+      ] as const,
+    approvals: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'approvals',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+    calendar: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'calendar',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+    blackout: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'blackout',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+    reports: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.staffLeave.all,
+        'reports',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+  },
 } as const;

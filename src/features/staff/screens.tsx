@@ -6,15 +6,19 @@ import {
   Building2,
   CalendarCheck2,
   CalendarDays,
+  CalendarRange,
   Clock,
   ListChecks,
   LogOut,
   Palette,
   Plus,
+  Scissors,
   Settings,
   Settings2,
   Shield,
   Store,
+  User,
+  UserCheck,
   Users,
 } from 'lucide-react-native';
 import { useAuth, useBranch, usePermission, useTheme } from '@/hooks';
@@ -48,6 +52,27 @@ export function StaffHomeScreen() {
     ],
     requiredPermission: 'users.view',
   });
+  const canManageEmployees = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+    ],
+    requiredPermission: 'staff.view',
+  });
+  const isServiceStaffOnly =
+    canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SERVICE_STAFF] }) &&
+    !canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+    });
   const canManageBranches =
     !isSuperAdmin &&
     canAccessRoute({
@@ -58,6 +83,38 @@ export function StaffHomeScreen() {
         OFFICIAL_ROLE_SLUGS.FRONT_DESK,
       ],
       requiredPermission: 'branches.view',
+    });
+  const canManageScheduling =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'staff_schedule.view',
+    });
+  const canManageAttendance =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'staff_attendance.view',
+    });
+  const canManageLeave =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'staff_leave.view',
     });
 
   const saOrgsQuery = useSuperAdminOrganisationsQuery(
@@ -122,6 +179,16 @@ export function StaffHomeScreen() {
               variant="secondary"
               leftIcon={<Users size={16} color={theme.colors.primary} />}
               onPress={() => router.push('/(staff)/users' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageEmployees ? (
+            <SMSButton
+              testID="sa-open-employees-button"
+              title="Staff Management"
+              variant="secondary"
+              leftIcon={<UserCheck size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/employees' as never)}
               fullWidth
             />
           ) : null}
@@ -192,18 +259,86 @@ export function StaffHomeScreen() {
             fullWidth
           />
         ) : null}
-        <SMSButton
-          title="Attendance Check-In"
-          variant="secondary"
-          onPress={() => router.push('/(staff)/attendance')}
-          fullWidth
-        />
-        <SMSButton
-          title="Leave Requests"
-          variant="outline"
-          onPress={() => router.push('/(staff)/leave')}
-          fullWidth
-        />
+        {canManageEmployees ? (
+          <SMSButton
+            testID="staff-home-employees-button"
+            title="Staff Management"
+            variant="secondary"
+            leftIcon={<UserCheck size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/employees' as never)}
+            fullWidth
+          />
+        ) : null}
+        {isServiceStaffOnly && can('staff.view') ? (
+          <SMSButton
+            testID="staff-home-my-profile-button"
+            title="My Staff Profile"
+            variant="secondary"
+            leftIcon={<User size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/employees/me' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageScheduling ? (
+          <SMSButton
+            testID="staff-home-scheduling-button"
+            title="Staff Scheduling"
+            variant="secondary"
+            leftIcon={<CalendarRange size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/scheduling' as never)}
+            fullWidth
+          />
+        ) : null}
+        {isServiceStaffOnly && can('staff_schedule.view') ? (
+          <SMSButton
+            testID="staff-home-my-schedule-button"
+            title="My Schedule"
+            variant="secondary"
+            leftIcon={<CalendarRange size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/scheduling/my-schedule' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageAttendance ? (
+          <SMSButton
+            testID="staff-home-attendance-button"
+            title="Staff Attendance"
+            variant="secondary"
+            leftIcon={<Clock size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/attendance' as never)}
+            fullWidth
+          />
+        ) : null}
+        {isServiceStaffOnly && can('staff_attendance.view') ? (
+          <SMSButton
+            testID="staff-home-my-attendance-button"
+            title="My Attendance"
+            variant="secondary"
+            leftIcon={<Clock size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/attendance/my-attendance' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageLeave ? (
+          <SMSButton
+            testID="staff-home-leave-button"
+            title="Staff Leave"
+            variant="secondary"
+            leftIcon={<CalendarCheck2 size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/leave' as never)}
+            fullWidth
+          />
+        ) : null}
+        {isServiceStaffOnly && can('staff_leave.view') ? (
+          <SMSButton
+            testID="staff-home-my-leave-button"
+            title="My Leave"
+            variant="secondary"
+            leftIcon={<CalendarCheck2 size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/leave/my-leave' as never)}
+            fullWidth
+          />
+        ) : null}
       </View>
       <BranchSwitcherModal visible={switcherOpen} onClose={() => setSwitcherOpen(false)} />
     </FeaturePlaceholderScreen>
@@ -230,6 +365,16 @@ export function StaffMoreScreen() {
     ],
     requiredPermission: 'users.view',
   });
+  const canManageEmployees = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+    ],
+    requiredPermission: 'staff.view',
+  });
   const canManageBranches =
     !isSuperAdmin &&
     canAccessRoute({
@@ -241,9 +386,52 @@ export function StaffMoreScreen() {
       ],
       requiredPermission: 'branches.view',
     });
+  const canManageScheduling =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'staff_schedule.view',
+    });
+  const canManageAttendance =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'staff_attendance.view',
+    });
+  const canManageLeave =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'staff_leave.view',
+    });
   const canSeeCalendar = canAny(['appointments.view', 'staff_schedule.view']);
   const canSeeQueue = canAny(['appointments.view', 'pos.view']);
   const canSeeCustomers = canAny(['customers.view']);
+  const isServiceStaffOnly =
+    canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SERVICE_STAFF] }) &&
+    !canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+    });
 
   const handleSignOut = () => {
     void logout().then(() => router.replace('/(auth)/login'));
@@ -258,8 +446,21 @@ export function StaffMoreScreen() {
       scrollable
       header={
         <SMSHeader
+          testID="staff-more-header"
           title="More"
           subtitle={isSuperAdmin ? 'Platform & Account Directory' : 'Operations & Account'}
+          rightAction={
+            <SMSButton
+              testID="staff-more-logout-button"
+              title="Sign Out"
+              accessibilityLabel="Sign Out"
+              variant="secondary"
+              size="sm"
+              leftIcon={<LogOut size={14} color={theme.colors.danger} />}
+              textStyle={{ color: theme.colors.danger }}
+              onPress={handleSignOut}
+            />
+          }
         />
       }
     >
@@ -335,6 +536,15 @@ export function StaffMoreScreen() {
                 onPress={() => router.push('/(staff)/users' as never)}
               />
             ) : null}
+            {canManageEmployees ? (
+              <SMSMenuItem
+                testID="more-sa-employees-button"
+                title="Staff Management"
+                subtitle="Employee directory, onboarding, profiles & branches"
+                icon={({ color, size }) => <UserCheck size={size} color={color} />}
+                onPress={() => router.push('/(staff)/employees' as never)}
+              />
+            ) : null}
           </>
         ) : (
           <>
@@ -378,6 +588,56 @@ export function StaffMoreScreen() {
               />
             ) : null}
 
+            {canManageEmployees ? (
+              <SMSMenuItem
+                testID="more-employees-button"
+                title="Staff Management"
+                subtitle="Employees, contacts, history, docs & branches"
+                icon={({ color, size }) => <UserCheck size={size} color={color} />}
+                onPress={() => router.push('/(staff)/employees' as never)}
+              />
+            ) : null}
+
+            {canManageScheduling ? (
+              <SMSMenuItem
+                testID="more-scheduling-button"
+                title="Staff Scheduling"
+                subtitle="Shift templates, weekly rosters, overrides & blocked time"
+                icon={({ color, size }) => <CalendarRange size={size} color={color} />}
+                onPress={() => router.push('/(staff)/scheduling' as never)}
+              />
+            ) : null}
+
+            {isServiceStaffOnly && can('staff_schedule.view') ? (
+              <SMSMenuItem
+                testID="more-my-schedule-button"
+                title="My Schedule"
+                subtitle="Weekly shifts, preferences, swaps & personal blocks"
+                icon={({ color, size }) => <CalendarRange size={size} color={color} />}
+                onPress={() => router.push('/(staff)/scheduling/my-schedule' as never)}
+              />
+            ) : null}
+
+            {isServiceStaffOnly && can('staff.view') ? (
+              <SMSMenuItem
+                testID="more-my-profile-button"
+                title="My Staff Profile"
+                subtitle="View personal profile, history, docs & branches"
+                icon={({ color, size }) => <User size={size} color={color} />}
+                onPress={() => router.push('/(staff)/employees/me' as never)}
+              />
+            ) : null}
+
+            {isServiceStaffOnly && canAny(['staff.view', 'staff_service.view']) ? (
+              <SMSMenuItem
+                testID="more-my-services-button"
+                title="My Services & Specialties"
+                subtitle="Bookable catalog services & verified skills"
+                icon={({ color, size }) => <Scissors size={size} color={color} />}
+                onPress={() => router.push('/(staff)/designations/my-services' as never)}
+              />
+            ) : null}
+
             {canSeeCalendar ? (
               <SMSMenuItem
                 testID="more-calendar-button"
@@ -405,18 +665,43 @@ export function StaffMoreScreen() {
               />
             ) : null}
 
-            <SMSMenuItem
-              testID="more-attendance-button"
-              title="Attendance"
-              icon={({ color, size }) => <Clock size={size} color={color} />}
-              onPress={() => router.push('/(staff)/attendance')}
-            />
-            <SMSMenuItem
-              testID="more-leave-button"
-              title="Leave Management"
-              icon={({ color, size }) => <CalendarCheck2 size={size} color={color} />}
-              onPress={() => router.push('/(staff)/leave')}
-            />
+            {canManageAttendance ? (
+              <SMSMenuItem
+                testID="more-attendance-button"
+                title="Staff Attendance"
+                subtitle="Daily punches, kiosk, corrections & payroll locks"
+                icon={({ color, size }) => <Clock size={size} color={color} />}
+                onPress={() => router.push('/(staff)/attendance' as never)}
+              />
+            ) : null}
+
+            {isServiceStaffOnly && can('staff_attendance.view') ? (
+              <SMSMenuItem
+                testID="more-my-attendance-button"
+                title="My Attendance"
+                subtitle="GPS clock in/out, shift status & correction requests"
+                icon={({ color, size }) => <Clock size={size} color={color} />}
+                onPress={() => router.push('/(staff)/attendance/my-attendance' as never)}
+              />
+            ) : null}
+            {canManageLeave ? (
+              <SMSMenuItem
+                testID="more-leave-button"
+                title="Staff Leave"
+                subtitle="Policies, approvals, balances & blackout windows"
+                icon={({ color, size }) => <CalendarCheck2 size={size} color={color} />}
+                onPress={() => router.push('/(staff)/leave' as never)}
+              />
+            ) : null}
+            {isServiceStaffOnly && can('staff_leave.view') ? (
+              <SMSMenuItem
+                testID="more-my-leave-button"
+                title="My Leave"
+                subtitle="Personal leave quotas, requests & team calendar"
+                icon={({ color, size }) => <CalendarCheck2 size={size} color={color} />}
+                onPress={() => router.push('/(staff)/leave/my-leave' as never)}
+              />
+            ) : null}
           </>
         )}
 
@@ -434,14 +719,6 @@ export function StaffMoreScreen() {
           subtitle="Theme, branch & organization context"
           icon={({ color, size }) => <Settings size={size} color={color} />}
           onPress={() => router.push('/(staff)/settings')}
-        />
-
-        <SMSMenuItem
-          testID="staff-more-logout-button"
-          title="Sign Out"
-          tone="danger"
-          icon={({ color, size }) => <LogOut size={size} color={color} />}
-          onPress={handleSignOut}
         />
       </View>
       <BranchSwitcherModal visible={switcherOpen} onClose={() => setSwitcherOpen(false)} />

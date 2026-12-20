@@ -269,6 +269,7 @@ export function ThemeSettingsModal() {
     <SMSModal
       testID="theme-customizer-modal"
       visible={isThemeModalOpen}
+      scrollable={false}
       onClose={() => {
         setHexDraft(null);
         closeThemeModal();

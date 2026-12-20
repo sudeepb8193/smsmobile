@@ -4,12 +4,15 @@ import {
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
 import { useSmsTheme } from '@/theme';
 import { SMSIconButton } from './SMSIconButton';
@@ -21,6 +24,7 @@ export interface SMSModalProps {
   subtitle?: string;
   dismissOnBackdropPress?: boolean;
   showCloseButton?: boolean;
+  scrollable?: boolean;
   children: ReactNode;
   footer?: ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
@@ -34,12 +38,21 @@ export function SMSModal({
   subtitle,
   dismissOnBackdropPress = true,
   showCloseButton = true,
+  scrollable = true,
   children,
   footer,
   contentStyle,
   testID,
 }: SMSModalProps) {
   const theme = useSmsTheme();
+  const insets = useSafeAreaInsets();
+  const { height: windowHeight } = useWindowDimensions();
+
+  const availableHeight = Math.max(
+    320,
+    windowHeight - insets.top - insets.bottom - 32,
+  );
+  const maxDialogHeight = Math.round(availableHeight * 0.85);
 
   return (
     <Modal
@@ -51,7 +64,13 @@ export function SMSModal({
     >
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.root}
+        style={[
+          styles.root,
+          {
+            paddingTop: Math.max(insets.top + 12, 20),
+            paddingBottom: Math.max(insets.bottom + 12, 20),
+          },
+        ]}
       >
         <Pressable
           accessibilityRole="button"
@@ -67,6 +86,7 @@ export function SMSModal({
             styles.dialog,
             theme.shadows.lg,
             {
+              maxHeight: maxDialogHeight,
               backgroundColor: theme.colors.card,
               borderColor: theme.colors.border,
               borderRadius: theme.radius.xl,
@@ -118,7 +138,21 @@ export function SMSModal({
             </View>
           ) : null}
 
-          <View style={styles.body}>{children}</View>
+          {scrollable ? (
+            <ScrollView
+              testID={testID ? `${testID}-scroll` : 'sms-modal-scroll'}
+              style={styles.bodyScroll}
+              contentContainerStyle={styles.bodyContent}
+              keyboardShouldPersistTaps="handled"
+              nestedScrollEnabled
+              bounces={false}
+              showsVerticalScrollIndicator
+            >
+              {children}
+            </ScrollView>
+          ) : (
+            <View style={styles.body}>{children}</View>
+          )}
 
           {footer ? (
             <View style={[styles.footer, { borderTopColor: theme.colors.borderSubtle }]}>
@@ -132,13 +166,27 @@ export function SMSModal({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
+  root: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 20 },
   backdrop: { ...StyleSheet.absoluteFill },
-  dialog: { width: '100%', maxWidth: 440, borderWidth: 1, padding: 20 },
-  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 },
+  dialog: {
+    width: '100%',
+    maxWidth: 440,
+    borderWidth: 1,
+    padding: 20,
+    overflow: 'hidden',
+    flexShrink: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
   headerText: { flex: 1, marginRight: 12 },
   title: { marginBottom: 2 },
   subtitle: { marginTop: 2, lineHeight: 18 },
-  body: { width: '100%' },
-  footer: { marginTop: 18, paddingTop: 14, borderTopWidth: 1 },
+  body: { width: '100%', flexShrink: 1 },
+  bodyScroll: { width: '100%', flexGrow: 0, flexShrink: 1 },
+  bodyContent: { paddingBottom: 4 },
+  footer: { marginTop: 14, paddingTop: 14, borderTopWidth: 1 },
 });
