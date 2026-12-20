@@ -9,6 +9,7 @@ import {
   Clock,
   ListChecks,
   LogOut,
+  Palette,
   Plus,
   Settings,
   Settings2,
@@ -16,7 +17,7 @@ import {
   Store,
   Users,
 } from 'lucide-react-native';
-import { useAuth, useBranch, usePermission } from '@/hooks';
+import { useAuth, useBranch, usePermission, useTheme } from '@/hooks';
 import { useSmsTheme } from '@/theme';
 import { OFFICIAL_ROLE_SLUGS } from '@/lib/permissions';
 import { SMSHeader, SMSScreen } from '@/components/layout';
@@ -39,6 +40,14 @@ export function StaffHomeScreen() {
   const isSuperAdmin = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SUPER_ADMIN] });
   const isOwner = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.OWNER] });
   const canCreateOrg = can('organizations.create');
+  const canManageUsers = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+    ],
+    requiredPermission: 'users.view',
+  });
   const canManageBranches =
     !isSuperAdmin &&
     canAccessRoute({
@@ -106,6 +115,16 @@ export function StaffHomeScreen() {
             onPress={() => router.push('/(staff)/roles' as never)}
             fullWidth
           />
+          {canManageUsers ? (
+            <SMSButton
+              testID="sa-open-users-button"
+              title="User Management"
+              variant="secondary"
+              leftIcon={<Users size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/users' as never)}
+              fullWidth
+            />
+          ) : null}
           <SMSButton
             title="Platform Context & Sign Out"
             variant="outline"
@@ -163,6 +182,16 @@ export function StaffHomeScreen() {
             fullWidth
           />
         ) : null}
+        {canManageUsers ? (
+          <SMSButton
+            testID="staff-home-users-button"
+            title="User Management"
+            variant="secondary"
+            leftIcon={<Users size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/users' as never)}
+            fullWidth
+          />
+        ) : null}
         <SMSButton
           title="Attendance Check-In"
           variant="secondary"
@@ -187,11 +216,20 @@ export function StaffMoreScreen() {
   const { user, role, logout } = useAuth();
   const { selectedOrganization, selectedBranch } = useBranch();
   const { can, canAny, canAccessRoute } = usePermission();
+  const { themeMode, accentColor, fontFamily, openThemeModal } = useTheme();
   const [switcherOpen, setSwitcherOpen] = useState(false);
 
   const isSuperAdmin = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SUPER_ADMIN] });
   const isOwner = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.OWNER] });
   const canCreateOrg = can('organizations.create');
+  const canManageUsers = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+    ],
+    requiredPermission: 'users.view',
+  });
   const canManageBranches =
     !isSuperAdmin &&
     canAccessRoute({
@@ -288,6 +326,15 @@ export function StaffMoreScreen() {
               icon={({ color, size }) => <Shield size={size} color={color} />}
               onPress={() => router.push('/(staff)/roles' as never)}
             />
+            {canManageUsers ? (
+              <SMSMenuItem
+                testID="more-sa-users-button"
+                title="User Management"
+                subtitle="Accounts, invitations, status & role assignments"
+                icon={({ color, size }) => <Users size={size} color={color} />}
+                onPress={() => router.push('/(staff)/users' as never)}
+              />
+            ) : null}
           </>
         ) : (
           <>
@@ -318,6 +365,16 @@ export function StaffMoreScreen() {
                 subtitle="Salon locations, hours & settings"
                 icon={({ color, size }) => <Store size={size} color={color} />}
                 onPress={() => router.push('/(staff)/branches' as never)}
+              />
+            ) : null}
+
+            {canManageUsers ? (
+              <SMSMenuItem
+                testID="more-users-button"
+                title="User Management"
+                subtitle="Team logins, invitations & role assignments"
+                icon={({ color, size }) => <Users size={size} color={color} />}
+                onPress={() => router.push('/(staff)/users' as never)}
               />
             ) : null}
 
@@ -362,6 +419,14 @@ export function StaffMoreScreen() {
             />
           </>
         )}
+
+        <SMSMenuItem
+          testID="more-customize-theme-button"
+          title="Customize Theme"
+          subtitle={`${accentColor} • ${themeMode} • ${fontFamily}`}
+          icon={({ color, size }) => <Palette size={size} color={color} />}
+          onPress={openThemeModal}
+        />
 
         <SMSMenuItem
           testID="more-settings-button"

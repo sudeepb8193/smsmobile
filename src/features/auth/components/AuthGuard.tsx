@@ -1,24 +1,26 @@
 import { useEffect, type ReactNode } from 'react';
 import { BackHandler } from 'react-native';
-import { Redirect, useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams, type Href } from 'expo-router';
 import { useAuth, usePermission } from '@/hooks';
 import { OFFICIAL_ROLE_SLUGS, type RouteAccessPolicy } from '@/lib/permissions';
 import { SMSErrorState } from '@/components/feedback';
 import { SMSHeader, SMSScreen } from '@/components/layout';
 import { BrandedSplash } from './BrandedSplash';
 
+const UNAUTHORIZED_HREF = '/unauthorized' as unknown as Href;
+
 export function resolveAuthenticatedHomeHref(params: {
   isStaffUser: boolean;
   isCustomerUser: boolean;
   requiresOnboarding: boolean;
-}): '/(onboarding)/business' | '/(staff)/(tabs)/home' | '/(customer)/(tabs)/home' | '/unauthorized' {
+}): Href {
   if (params.isCustomerUser) {
     return '/(customer)/(tabs)/home';
   }
   if (params.isStaffUser) {
     return params.requiresOnboarding ? '/(onboarding)/business' : '/(staff)/(tabs)/home';
   }
-  return '/unauthorized';
+  return UNAUTHORIZED_HREF;
 }
 
 export function PublicAuthGate({ children }: { children: ReactNode }) {
@@ -63,7 +65,7 @@ export function StaffProtectedGate({ children }: { children: ReactNode }) {
   }
 
   if (!isStaffUser) {
-    return <Redirect href="/unauthorized" />;
+    return <Redirect href={UNAUTHORIZED_HREF} />;
   }
 
   return <>{children}</>;
@@ -81,7 +83,7 @@ export function CustomerProtectedGate({ children }: { children: ReactNode }) {
   }
 
   if (!isCustomerUser) {
-    return <Redirect href="/unauthorized" />;
+    return <Redirect href={UNAUTHORIZED_HREF} />;
   }
 
   return <>{children}</>;
@@ -104,7 +106,7 @@ export function OnboardingProtectedGate({ children }: { children: ReactNode }) {
   const isOwner = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.OWNER] });
 
   if (!isStaffUser || (!isOwner && !isSuperAdmin)) {
-    return <Redirect href="/unauthorized" />;
+    return <Redirect href={UNAUTHORIZED_HREF} />;
   }
 
   // Completed owners cannot accidentally re-enter onboarding unless explicitly opening ?mode=edit.

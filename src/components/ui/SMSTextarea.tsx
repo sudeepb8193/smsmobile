@@ -64,6 +64,7 @@ export function SMSTextarea({
             minHeight,
             borderRadius: theme.radius.md,
             borderColor,
+            borderWidth: focused && theme.boldFocusRings ? 2 : 1,
             backgroundColor: disabled ? theme.colors.cardHover : theme.colors.input,
             opacity: disabled ? 0.7 : 1,
           },

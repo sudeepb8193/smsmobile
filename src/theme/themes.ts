@@ -1,18 +1,27 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import type { AccentColorKey, ThemeMode } from '@/types';
+import type {
+  ThemeAccentSelection,
+  ThemeBorderRadiusOption,
+  ThemeDensity,
+  ThemeFontFamilyKey,
+  ThemeMode,
+} from '@/types';
 import {
   ACCENT_PALETTES,
   BRAND_DEFAULT_ACCENT,
   GOLD_ACCENT,
   NEUTRAL_SURFACES,
   SEMANTIC_COLORS,
+  generatePaletteFromHex,
+  hexToRgba,
+  normalizeHexColor,
   type ColorShadeScale,
 } from './colors';
-import { radius, type SmsRadius } from './radius';
+import { createRadiusScale, type SmsRadius } from './radius';
 import { createShadows, type SmsShadows } from './shadows';
-import { spacing, touchTargets, type SmsSpacing } from './spacing';
-import { typography, type SmsTypography } from './typography';
+import { createSpacingScale, touchTargets, type SmsSpacing } from './spacing';
+import { createTypography, type SmsTypography } from './typography';
 
 export interface SmsThemeColors {
   primary: string;
@@ -53,7 +62,13 @@ export interface SmsThemeColors {
 export interface SmsTheme {
   mode: 'light' | 'dark';
   isDark: boolean;
-  accent: AccentColorKey;
+  accent: ThemeAccentSelection;
+  customColor: string;
+  fontFamily: ThemeFontFamilyKey;
+  borderRadius: ThemeBorderRadiusOption;
+  density: ThemeDensity;
+  smoothAnimations: boolean;
+  boldFocusRings: boolean;
   colors: SmsThemeColors;
   typography: SmsTypography;
   spacing: SmsSpacing;
@@ -62,28 +77,59 @@ export interface SmsTheme {
   shadows: SmsShadows;
 }
 
+export interface CreateSmsThemeOptions {
+  customColor?: string;
+  fontFamily?: ThemeFontFamilyKey;
+  borderRadius?: ThemeBorderRadiusOption;
+  density?: ThemeDensity;
+  smoothAnimations?: boolean;
+  boldFocusRings?: boolean;
+}
+
 export function createSmsTheme(
   resolvedMode: 'light' | 'dark' = 'light',
-  accent: AccentColorKey = BRAND_DEFAULT_ACCENT,
+  accent: ThemeAccentSelection = BRAND_DEFAULT_ACCENT,
+  options: CreateSmsThemeOptions = {},
 ): SmsTheme {
   const isDark = resolvedMode === 'dark';
-  const palette = ACCENT_PALETTES[accent] ?? ACCENT_PALETTES[BRAND_DEFAULT_ACCENT];
+  const normalizedCustomColor = normalizeHexColor(options.customColor, '#A855F7');
+  const palette =
+    accent === 'custom'
+      ? {
+          name: 'Custom',
+          hex: normalizedCustomColor,
+          shades: generatePaletteFromHex(normalizedCustomColor),
+        }
+      : (ACCENT_PALETTES[accent] ?? ACCENT_PALETTES[BRAND_DEFAULT_ACCENT]);
+
   const neutrals = isDark ? NEUTRAL_SURFACES.dark : NEUTRAL_SURFACES.light;
 
   const primary = isDark ? palette.shades[500] : palette.shades[700];
   const primaryHover = isDark ? palette.shades[600] : palette.shades[800];
   const primaryDeep = palette.shades[800];
 
+  const fontFamily: ThemeFontFamilyKey = options.fontFamily ?? 'Inter';
+  const borderRadius: ThemeBorderRadiusOption = options.borderRadius ?? 12;
+  const density: ThemeDensity = options.density ?? 'standard';
+  const smoothAnimations = options.smoothAnimations ?? true;
+  const boldFocusRings = options.boldFocusRings ?? false;
+
   return {
     mode: resolvedMode,
     isDark,
     accent,
+    customColor: normalizedCustomColor,
+    fontFamily,
+    borderRadius,
+    density,
+    smoothAnimations,
+    boldFocusRings,
     colors: {
       primary,
       primaryHover,
       primaryDeep,
-      primarySoft: isDark ? 'rgba(168, 85, 247, 0.16)' : palette.shades[50],
-      primaryBorder: isDark ? 'rgba(168, 85, 247, 0.36)' : palette.shades[200],
+      primarySoft: isDark ? hexToRgba(palette.shades[500], 0.16) : palette.shades[50],
+      primaryBorder: isDark ? hexToRgba(palette.shades[500], 0.36) : palette.shades[200],
       primaryScale: palette.shades,
       onPrimary: '#FFFFFF',
       gold: isDark ? GOLD_ACCENT.amber : GOLD_ACCENT.main,
@@ -99,10 +145,10 @@ export function createSmsTheme(
       info: SEMANTIC_COLORS.info,
       infoSoft: isDark ? SEMANTIC_COLORS.infoSoftDark : SEMANTIC_COLORS.infoSoftLight,
     },
-    typography,
-    spacing,
+    typography: createTypography(fontFamily),
+    spacing: createSpacingScale(density),
     touchTargets,
-    radius,
+    radius: createRadiusScale(borderRadius),
     shadows: createShadows(isDark, primary),
   };
 }
@@ -114,20 +160,43 @@ const SmsThemeContext = createContext<SmsTheme>(lightTheme);
 
 export interface SmsThemeProviderProps {
   mode?: ThemeMode;
-  accent?: AccentColorKey;
+  accent?: ThemeAccentSelection;
+  customColor?: string;
+  fontFamily?: ThemeFontFamilyKey;
+  borderRadius?: ThemeBorderRadiusOption;
+  density?: ThemeDensity;
+  smoothAnimations?: boolean;
+  boldFocusRings?: boolean;
   children: React.ReactNode;
 }
 
 export function SmsThemeProvider({
   mode = 'system',
   accent = BRAND_DEFAULT_ACCENT,
+  customColor = '#A855F7',
+  fontFamily = 'Inter',
+  borderRadius = 12,
+  density = 'standard',
+  smoothAnimations = true,
+  boldFocusRings = false,
   children,
 }: SmsThemeProviderProps) {
   const systemScheme = useColorScheme();
   const resolvedMode: 'light' | 'dark' =
     mode === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : mode;
 
-  const theme = useMemo(() => createSmsTheme(resolvedMode, accent), [resolvedMode, accent]);
+  const theme = useMemo(
+    () =>
+      createSmsTheme(resolvedMode, accent, {
+        customColor,
+        fontFamily,
+        borderRadius,
+        density,
+        smoothAnimations,
+        boldFocusRings,
+      }),
+    [resolvedMode, accent, customColor, fontFamily, borderRadius, density, smoothAnimations, boldFocusRings],
+  );
 
   return React.createElement(SmsThemeContext.Provider, { value: theme }, children);
 }

@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "test": "jest",
     "test:ci": "jest --ci --runInBand",
-    "doctor": "npx expo-doctor"
+    "doctor": "npx expo-doctor",
+    "postinstall": "node scripts/fix-onedrive-metro.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",

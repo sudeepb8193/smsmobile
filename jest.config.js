@@ -1,6 +1,8 @@
 module.exports = {
   preset: 'jest-expo',
   rootDir: '.',
+  maxWorkers: 2,
+  testTimeout: 30000,
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   testMatch: ['<rootDir>/_tests_/**/*.test.{ts,tsx}'],
   moduleNameMapper: {

@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Palette } from 'lucide-react-native';
+import { ACCENT_PALETTES } from '@/theme';
 import { useAuth, useBranch, usePermission, useTheme } from '@/hooks';
 import { OFFICIAL_ROLE_SLUGS } from '@/lib/permissions';
 import { SelectField } from '@/components/forms';
@@ -22,7 +24,16 @@ export function StaffSettingsScreen() {
     selectedBranch,
     setSelectedBranch,
   } = useBranch();
-  const { themeMode, toggleThemeMode } = useTheme();
+  const {
+    theme,
+    themeMode,
+    accentColor,
+    fontFamily,
+    borderRadius,
+    density,
+    toggleThemeMode,
+    openThemeModal,
+  } = useTheme();
 
   return (
     <FeaturePlaceholderScreen
@@ -66,9 +77,19 @@ export function StaffSettingsScreen() {
           onValueChange={toggleThemeMode}
         />
 
+        <SMSButton
+          testID="settings-customize-theme-btn"
+          title={`Customize Theme (${accentColor === 'custom' ? 'Custom' : ACCENT_PALETTES[accentColor]?.name ?? accentColor})`}
+          variant="secondary"
+          leftIcon={<Palette size={16} color={theme.colors.primary} />}
+          onPress={openThemeModal}
+          fullWidth
+        />
+
         <View style={styles.badges}>
           <SMSBadge label={`Org: ${selectedOrganization?.name ?? 'Default'}`} variant="primary" size="sm" />
           <SMSBadge label={`Branch: ${selectedBranch?.name ?? 'Unselected'}`} variant="gold" size="sm" />
+          <SMSBadge label={`${fontFamily} • ${borderRadius}px • ${density}`} variant="neutral" size="sm" />
         </View>
 
         <SMSButton

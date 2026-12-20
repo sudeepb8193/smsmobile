@@ -10,6 +10,12 @@ export const STORAGE_KEYS = {
   REMEMBER_EMAIL_ENABLED: 'sms_remember_email_enabled',
   THEME_MODE: 'sms_theme_mode',
   ACCENT_COLOR: 'sms_accent_color',
+  CUSTOM_COLOR: 'sms_custom_color',
+  FONT_FAMILY: 'sms_font_family',
+  BORDER_RADIUS: 'sms_border_radius',
+  LAYOUT_DENSITY: 'sms_layout_density',
+  SMOOTH_ANIMATIONS: 'sms_smooth_animations',
+  BOLD_FOCUS_RINGS: 'sms_bold_focus_rings',
   LOCALE: 'sms_locale',
 } as const;
 

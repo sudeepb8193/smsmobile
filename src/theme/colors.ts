@@ -261,3 +261,128 @@ export const NEUTRAL_SURFACES = {
     skeletonHighlight: '#26262C',
   },
 } as const;
+
+/**
+ * Exact slate / zinc / neutral scale from web tailwind.config.js (NeoVision dark & crisp light neutrals).
+ */
+export const SLATE_NEUTRAL_SCALE = {
+  50: '#F9F9FB',
+  100: '#F2F2F5',
+  200: '#E4E4E9',
+  300: '#CBCBD4',
+  400: '#9E9EA7',
+  500: '#666670',
+  600: '#484852',
+  700: '#26262C',
+  750: '#1F1F24',
+  800: '#18181D',
+  850: '#141417',
+  900: '#0E0E12',
+  950: '#08080A',
+} as const;
+
+export function normalizeHexColor(hex?: string | null, fallback = '#A855F7'): string {
+  if (!hex || typeof hex !== 'string') return fallback;
+  let clean = hex.replace('#', '').trim();
+  if (clean.length === 3) {
+    clean = clean[0]! + clean[0]! + clean[1]! + clean[1]! + clean[2]! + clean[2]!;
+  }
+  if (!/^[0-9A-Fa-f]{6}$/.test(clean)) return fallback;
+  return `#${clean.toUpperCase()}`;
+}
+
+export function hexToRgba(hex: string, alpha: number): string {
+  const clean = normalizeHexColor(hex).replace('#', '');
+  const r = parseInt(clean.substring(0, 2), 16);
+  const g = parseInt(clean.substring(2, 4), 16);
+  const b = parseInt(clean.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+export function hexToHsl(hex?: string | null): { h: number; s: number; l: number } {
+  const normalized = normalizeHexColor(hex, '#A855F7');
+  const c = normalized.replace('#', '');
+  const r = parseInt(c.substring(0, 2), 16) / 255;
+  const g = parseInt(c.substring(2, 4), 16) / 255;
+  const b = parseInt(c.substring(4, 6), 16) / 255;
+
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r:
+        h = (g - b) / d + (g < b ? 6 : 0);
+        break;
+      case g:
+        h = (b - r) / d + 2;
+        break;
+      case b:
+        h = (r - g) / d + 4;
+        break;
+    }
+    h /= 6;
+  }
+
+  return { h, s, l };
+}
+
+export function hslToHex(hue: number, sat: number, lig: number): string {
+  const h = ((hue % 1) + 1) % 1;
+  const s = Math.min(1, Math.max(0, sat));
+  const l = Math.min(1, Math.max(0, lig));
+
+  let rr: number;
+  let gg: number;
+  let bb: number;
+  if (s === 0) {
+    rr = gg = bb = l;
+  } else {
+    const hue2rgb = (p: number, q: number, tIn: number): number => {
+      let t = tIn;
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    rr = hue2rgb(p, q, h + 1 / 3);
+    gg = hue2rgb(p, q, h);
+    bb = hue2rgb(p, q, h - 1 / 3);
+  }
+  const toHex = (x: number) => {
+    const hx = Math.round(Math.min(255, Math.max(0, x * 255))).toString(16);
+    return hx.length === 1 ? `0${hx}` : hx;
+  };
+  return `#${toHex(rr)}${toHex(gg)}${toHex(bb)}`.toUpperCase();
+}
+
+/**
+ * Exact HSL 50-950 palette generator imported from web themeTokens.js for custom hex accents.
+ */
+export function generatePaletteFromHex(hex?: string | null): ColorShadeScale {
+  const normalized = normalizeHexColor(hex, '#A855F7');
+  const { h, s, l } = hexToHsl(normalized);
+
+  return {
+    50: hslToHex(h, Math.min(1, s * 0.9), 0.96),
+    100: hslToHex(h, Math.min(1, s * 0.9), 0.91),
+    200: hslToHex(h, Math.min(1, s * 0.92), 0.82),
+    300: hslToHex(h, Math.min(1, s * 0.95), 0.71),
+    400: hslToHex(h, s, 0.59),
+    500: normalized,
+    600: hslToHex(h, s, Math.max(0.05, l * 0.85)),
+    700: hslToHex(h, s, Math.max(0.05, l * 0.7)),
+    800: hslToHex(h, s, Math.max(0.04, l * 0.55)),
+    900: hslToHex(h, s, Math.max(0.03, l * 0.4)),
+    950: hslToHex(h, s, Math.max(0.02, l * 0.22)),
+  };
+}
