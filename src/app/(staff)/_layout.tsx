@@ -9,8 +9,11 @@ export default function StaffLayout() {
         <Stack.Screen name="appointments/new" />
         <Stack.Screen name="appointments/[id]" />
         <Stack.Screen name="customers/[id]" />
-        <Stack.Screen name="attendance" />
+        <Stack.Screen name="attendance/index" />
+        <Stack.Screen name="attendance/my-attendance" />
+        <Stack.Screen name="attendance/kiosk" />
         <Stack.Screen name="leave/index" />
+        <Stack.Screen name="leave/my-leave" />
         <Stack.Screen name="leave/apply" />
         <Stack.Screen name="checkout/[appointmentId]" />
         <Stack.Screen name="settings/index" />
@@ -28,6 +31,15 @@ export default function StaffLayout() {
         <Stack.Screen name="roles/staff-overrides" />
         <Stack.Screen name="users/index" />
         <Stack.Screen name="users/[id]/index" />
+        <Stack.Screen name="designations/index" />
+        <Stack.Screen name="designations/[staffId]" />
+        <Stack.Screen name="designations/my-services" />
+        <Stack.Screen name="employees/index" />
+        <Stack.Screen name="employees/create" />
+        <Stack.Screen name="employees/me" />
+        <Stack.Screen name="employees/[id]" />
+        <Stack.Screen name="scheduling/index" />
+        <Stack.Screen name="scheduling/my-schedule" />
       </Stack>
     </StaffProtectedGate>
   );
