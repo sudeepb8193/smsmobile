@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import { getInitials } from '@/lib/money';
+import { useResolvedImageSource } from '@/lib/media/mediaService';
 import { useSmsTheme } from '@/theme';
 
 export type SMSAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -38,6 +39,7 @@ export function SMSAvatar({
   const dim = SIZE_MAP[size];
   const initials = getInitials(name);
   const fontSize = Math.max(11, Math.round(dim * 0.36));
+  const imageSource = useResolvedImageSource(uri);
 
   return (
     <View
@@ -57,9 +59,9 @@ export function SMSAvatar({
         style,
       ]}
     >
-      {uri ? (
+      {imageSource ? (
         <Image
-          source={{ uri }}
+          source={imageSource}
           style={{
             width: dim - 4,
             height: dim - 4,

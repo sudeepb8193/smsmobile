@@ -17,6 +17,7 @@ import {
 } from 'lucide-react-native';
 import { useSmsTheme } from '@/theme';
 import { useNetworkStatus, usePermission, useToast } from '@/hooks';
+import { useBranchStore } from '@/store/branchStore';
 import { normalizeApiError } from '@/lib/api/errors';
 import {
   SMSAvatar,
@@ -388,6 +389,24 @@ export function OrganisationDetailsScreen() {
 
         {activeTab === 'branches' ? (
           <SMSCard variant="elevated">
+            <View style={{ marginBottom: 12 }}>
+              <SMSButton
+                testID="org-details-manage-branches-button"
+                title="Manage Organisation Branches"
+                size="sm"
+                variant="secondary"
+                leftIcon={<Store size={14} color={theme.colors.primary} />}
+                onPress={() => {
+                  void useBranchStore.getState().setSelectedOrganization({
+                    id: org.id,
+                    name: org.name,
+                    slug: org.slug,
+                    status: org.status,
+                  });
+                  router.push('/(staff)/branches' as never);
+                }}
+              />
+            </View>
             {!org.branches?.length ? (
               <SMSEmptyState
                 title="No Branches Yet"

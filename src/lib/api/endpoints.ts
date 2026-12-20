@@ -27,7 +27,38 @@ export const API_ENDPOINTS = {
   },
   BRANCHES: {
     LIST: '/branches',
+    CREATE: '/branches',
     BY_ID: (id: string) => `/branches/${id}`,
+    CHECK_CODE: '/branches/check-code',
+    BLOCKERS: (id: string) => `/branches/${id}/blockers`,
+    COPY_SETTINGS: (id: string) => `/branches/${id}/copy-settings`,
+  },
+  ROLES: {
+    LIST: '/api/roles',
+    CREATE: '/api/roles',
+    BY_ID: (id: string) => `/api/roles/${id}`,
+    PERMISSIONS: (id: string) => `/api/roles/${id}/permissions`,
+    AFFECTED_USERS: (id: string) => `/api/roles/${id}/affected-users`,
+    META_BRANCHES: '/api/roles/meta/branches',
+    SUPER_ADMIN_LIST: '/api/super-admin/roles',
+    SUPER_ADMIN_CREATE: '/api/super-admin/roles',
+    SUPER_ADMIN_BY_ID: (id: string) => `/api/super-admin/roles/${id}`,
+    SUPER_ADMIN_PERMISSIONS: (id: string) => `/api/super-admin/roles/${id}/permissions`,
+  },
+  PERMISSIONS: {
+    LIST: '/api/permissions',
+    MATRIX_TEMPLATE: '/api/permissions/matrix-template',
+    CREATE_MODULE: '/api/permissions/modules',
+    UPDATE_MODULE: (moduleCode: string) => `/api/permissions/modules/${moduleCode}`,
+    DELETE_MODULE: (moduleCode: string) => `/api/permissions/modules/${moduleCode}`,
+  },
+  STAFF_OVERRIDES: {
+    LIST: (staffId: string) => `/api/staff/${encodeURIComponent(staffId)}/overrides`,
+    CREATE: (staffId: string) => `/api/staff/${encodeURIComponent(staffId)}/overrides`,
+    DELETE: (staffId: string, overrideId: string) =>
+      `/api/staff/${encodeURIComponent(staffId)}/overrides/${overrideId}`,
+    EFFECTIVE: (staffId: string) =>
+      `/api/staff/${encodeURIComponent(staffId)}/effective-permissions`,
   },
   STORAGE: {
     UPLOAD: '/storage/upload',

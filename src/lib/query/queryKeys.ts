@@ -25,7 +25,35 @@ export const queryKeys = {
     all: ['branches'] as const,
     list: (orgId?: string | null, params?: Record<string, unknown>) =>
       [...queryKeys.branches.all, 'list', orgId ?? 'no-org', params ?? {}] as const,
+    infiniteList: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.branches.all, 'infinite', orgId ?? 'no-org', params ?? {}] as const,
     detail: (orgId: string | null, branchId: string) =>
       [...queryKeys.branches.all, 'detail', orgId ?? 'no-org', branchId] as const,
+    blockers: (branchId: string) =>
+      [...queryKeys.branches.all, 'blockers', branchId] as const,
+  },
+  roles: {
+    all: ['roles'] as const,
+    list: (filters?: Record<string, unknown>) =>
+      [...queryKeys.roles.all, 'list', filters ?? {}] as const,
+    detail: (roleId: string) => [...queryKeys.roles.all, 'detail', roleId] as const,
+    permissions: (roleId: string) =>
+      [...queryKeys.roles.all, 'permissions', roleId] as const,
+    affectedUsers: (roleId: string) =>
+      [...queryKeys.roles.all, 'affected-users', roleId] as const,
+    metaBranches: (organizationId?: string | null) =>
+      [...queryKeys.roles.all, 'meta-branches', organizationId ?? 'all'] as const,
+  },
+  permissions: {
+    all: ['permissions'] as const,
+    catalog: (filters?: Record<string, unknown>) =>
+      [...queryKeys.permissions.all, 'catalog', filters ?? {}] as const,
+    matrixTemplate: () => [...queryKeys.permissions.all, 'matrix-template'] as const,
+  },
+  staffOverrides: {
+    all: ['staffOverrides'] as const,
+    list: (staffId: string) => [...queryKeys.staffOverrides.all, 'list', staffId] as const,
+    effective: (staffId: string) =>
+      [...queryKeys.staffOverrides.all, 'effective', staffId] as const,
   },
 } as const;
