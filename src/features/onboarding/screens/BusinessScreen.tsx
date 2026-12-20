@@ -7,6 +7,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { Building2, CheckCircle2, Globe, ImagePlus, UploadCloud, XCircle } from 'lucide-react-native';
 import { useSmsTheme } from '@/theme';
 import { useNetworkStatus, useToast } from '@/hooks';
+import { useResolvedImageSource } from '@/lib/media/mediaService';
 import { BottomActionBar, SMSErrorState, SMSInput, SMSLoading, SMSScreen } from '@/components';
 import { SMSAvatar, SMSBadge, SMSButton, SMSCard } from '@/components/ui';
 import { onboardingApi } from '../api/onboarding.api';
@@ -93,6 +94,7 @@ export function BusinessScreen() {
   const currentSlug = watch('slug');
   const currentType = watch('businessType');
   const currentLogoUrl = watch('logoUrl');
+  const logoPreviewSource = useResolvedImageSource(currentLogoUrl);
 
   const serverSlug = serverOrganisation?.slug ?? '';
   const slugQuery = useSlugAvailabilityQuery({
@@ -409,9 +411,9 @@ export function BusinessScreen() {
           </Text>
 
           <View style={styles.logoRow}>
-            {currentLogoUrl ? (
+            {logoPreviewSource ? (
               <Image
-                source={{ uri: currentLogoUrl }}
+                source={logoPreviewSource}
                 style={[styles.logoPreview, { borderColor: theme.colors.primaryBorder }]}
                 contentFit="cover"
               />

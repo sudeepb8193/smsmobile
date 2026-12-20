@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
+  ArrowLeftRight,
   Building2,
   CalendarCheck2,
   CalendarDays,
@@ -10,6 +12,8 @@ import {
   Plus,
   Settings,
   Settings2,
+  Shield,
+  Store,
   Users,
 } from 'lucide-react-native';
 import { useAuth, useBranch, usePermission } from '@/hooks';
@@ -18,6 +22,7 @@ import { OFFICIAL_ROLE_SLUGS } from '@/lib/permissions';
 import { SMSHeader, SMSScreen } from '@/components/layout';
 import { SMSAvatar, SMSBadge, SMSButton, SMSCard, SMSMenuItem } from '@/components/ui';
 import { FeaturePlaceholderScreen } from '@/features/auth';
+import { BranchSwitcherModal } from '@/features/branches';
 import {
   useMarketplaceSettingQuery,
   useSuperAdminOrganisationsQuery,
@@ -29,10 +34,22 @@ export function StaffHomeScreen() {
   const { user, role } = useAuth();
   const { can, canAccessRoute } = usePermission();
   const { selectedOrganization, selectedBranch } = useBranch();
+  const [switcherOpen, setSwitcherOpen] = useState(false);
 
   const isSuperAdmin = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SUPER_ADMIN] });
   const isOwner = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.OWNER] });
   const canCreateOrg = can('organizations.create');
+  const canManageBranches =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'branches.view',
+    });
 
   const saOrgsQuery = useSuperAdminOrganisationsQuery(
     { search: '', status: 'all', plan: 'all', operatingMode: 'all', page: 1, limit: 5 },
@@ -82,6 +99,14 @@ export function StaffHomeScreen() {
             />
           ) : null}
           <SMSButton
+            testID="sa-open-roles-button"
+            title="Roles & Access Control"
+            variant="secondary"
+            leftIcon={<Shield size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/roles' as never)}
+            fullWidth
+          />
+          <SMSButton
             title="Platform Context & Sign Out"
             variant="outline"
             onPress={() => router.push('/(staff)/settings')}
@@ -109,12 +134,32 @@ export function StaffHomeScreen() {
       </View>
       <View style={styles.actions}>
         {isOwner ? (
+          <>
+            <SMSButton
+              testID="owner-my-organisation-button"
+              title="My Organization Setup"
+              variant="primary"
+              leftIcon={<Building2 size={16} color={theme.colors.onPrimary} />}
+              onPress={() => router.push('/(onboarding)/business?mode=edit')}
+              fullWidth
+            />
+            <SMSButton
+              testID="owner-branch-switcher-button"
+              title={`Switch Branch (${selectedBranch?.name ?? 'Select'})`}
+              variant="outline"
+              leftIcon={<ArrowLeftRight size={16} color={theme.colors.primary} />}
+              onPress={() => setSwitcherOpen(true)}
+              fullWidth
+            />
+          </>
+        ) : null}
+        {canManageBranches ? (
           <SMSButton
-            testID="owner-my-organisation-button"
-            title="My Organization Setup"
-            variant="primary"
-            leftIcon={<Building2 size={16} color={theme.colors.onPrimary} />}
-            onPress={() => router.push('/(onboarding)/business?mode=edit')}
+            testID="staff-home-branches-button"
+            title="Branch Management"
+            variant="secondary"
+            leftIcon={<Store size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/branches' as never)}
             fullWidth
           />
         ) : null}
@@ -131,6 +176,7 @@ export function StaffHomeScreen() {
           fullWidth
         />
       </View>
+      <BranchSwitcherModal visible={switcherOpen} onClose={() => setSwitcherOpen(false)} />
     </FeaturePlaceholderScreen>
   );
 }
@@ -141,10 +187,22 @@ export function StaffMoreScreen() {
   const { user, role, logout } = useAuth();
   const { selectedOrganization, selectedBranch } = useBranch();
   const { can, canAny, canAccessRoute } = usePermission();
+  const [switcherOpen, setSwitcherOpen] = useState(false);
 
   const isSuperAdmin = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SUPER_ADMIN] });
   const isOwner = canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.OWNER] });
   const canCreateOrg = can('organizations.create');
+  const canManageBranches =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      ],
+      requiredPermission: 'branches.view',
+    });
   const canSeeCalendar = canAny(['appointments.view', 'staff_schedule.view']);
   const canSeeQueue = canAny(['appointments.view', 'pos.view']);
   const canSeeCustomers = canAny(['customers.view']);
@@ -223,16 +281,43 @@ export function StaffMoreScreen() {
                 onPress={() => router.push('/(staff)/organisations/create' as never)}
               />
             ) : null}
+            <SMSMenuItem
+              testID="more-sa-roles-button"
+              title="Roles & Access Control"
+              subtitle="Manage role permissions, module scopes & staff overrides"
+              icon={({ color, size }) => <Shield size={size} color={color} />}
+              onPress={() => router.push('/(staff)/roles' as never)}
+            />
           </>
         ) : (
           <>
             {isOwner ? (
+              <>
+                <SMSMenuItem
+                  testID="more-owner-organisation-button"
+                  title="My Organization Setup"
+                  subtitle="Business profile, tax, regional & opening hours"
+                  icon={({ color, size }) => <Settings2 size={size} color={color} />}
+                  onPress={() => router.push('/(onboarding)/business?mode=edit')}
+                />
+                <SMSMenuItem
+                  testID="more-branch-switcher-button"
+                  title="Switch Active Branch"
+                  subtitle={selectedBranch?.name ?? 'Choose salon location'}
+                  badge={selectedBranch?.code ?? undefined}
+                  icon={({ color, size }) => <ArrowLeftRight size={size} color={color} />}
+                  onPress={() => setSwitcherOpen(true)}
+                />
+              </>
+            ) : null}
+
+            {canManageBranches ? (
               <SMSMenuItem
-                testID="more-owner-organisation-button"
-                title="My Organization Setup"
-                subtitle="Business profile, tax, regional & opening hours"
-                icon={({ color, size }) => <Settings2 size={size} color={color} />}
-                onPress={() => router.push('/(onboarding)/business?mode=edit')}
+                testID="more-branches-button"
+                title="Branch Management"
+                subtitle="Salon locations, hours & settings"
+                icon={({ color, size }) => <Store size={size} color={color} />}
+                onPress={() => router.push('/(staff)/branches' as never)}
               />
             ) : null}
 
@@ -294,6 +379,7 @@ export function StaffMoreScreen() {
           onPress={handleSignOut}
         />
       </View>
+      <BranchSwitcherModal visible={switcherOpen} onClose={() => setSwitcherOpen(false)} />
     </SMSScreen>
   );
 }

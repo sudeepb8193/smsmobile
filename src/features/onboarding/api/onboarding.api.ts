@@ -1,4 +1,4 @@
-import { runtimeConfig } from '@/config';
+import { uploadMedia } from '@/lib/media/mediaService';
 import { apiClient } from '@/lib/api/client';
 import { API_ENDPOINTS } from '@/lib/api/endpoints';
 import { SmsApiError } from '@/lib/api/errors';
@@ -89,26 +89,11 @@ export const onboardingApi = {
     });
   },
 
-  async uploadLogoImage(file: { uri: string; name: string; type: string }): Promise<{
+  uploadLogoImage(file: { uri: string; name: string; type: string }): Promise<{
     key: string;
     url: string;
+    fileUrl: string;
   }> {
-    const formData = new FormData();
-    formData.append('file', {
-      uri: file.uri,
-      name: file.name,
-      type: file.type,
-    } as unknown as Blob);
-    formData.append('folder', 'organizations');
-
-    const result = await apiClient.post<{ key: string }>(
-      API_ENDPOINTS.STORAGE.UPLOAD,
-      formData,
-      {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      },
-    );
-    const url = `${runtimeConfig.apiUrl}${API_ENDPOINTS.STORAGE.FILE}?key=${encodeURIComponent(result.key)}`;
-    return { key: result.key, url };
+    return uploadMedia(file, 'organizations');
   },
 };
