@@ -20,10 +20,16 @@ export function FieldWrapper({
   children,
 }: FieldWrapperProps) {
   const theme = useSmsTheme();
+  const hasTrailingAsterisk = typeof label === 'string' && /\s?\*$/.test(label);
+  const displayLabel =
+    typeof label === 'string' && hasTrailingAsterisk
+      ? label.replace(/\s?\*$/, '')
+      : label;
+  const isRequired = Boolean(required || hasTrailingAsterisk);
 
   return (
     <View style={[styles.container, containerStyle]}>
-      {label ? (
+      {displayLabel ? (
         <View style={styles.labelRow}>
           <Text
             style={[
@@ -35,8 +41,8 @@ export function FieldWrapper({
               },
             ]}
           >
-            {label}
-            {required ? <Text style={{ color: theme.colors.danger }}> *</Text> : null}
+            {displayLabel}
+            {isRequired ? <Text style={{ color: theme.colors.danger }}> *</Text> : null}
           </Text>
         </View>
       ) : null}

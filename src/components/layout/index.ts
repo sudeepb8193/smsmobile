@@ -1,4 +1,5 @@
 export * from './AppHeader';
+export * from './CollapsibleHeaderContext';
 export * from './SMSInfiniteList';
 export * from './SMSScreen';
 export * from './SMSHeader';

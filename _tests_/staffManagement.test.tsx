@@ -498,6 +498,7 @@ describe('Module 05 — Staff / Employee Management Parity', () => {
           employmentStatus: 'on_leave',
         }),
       );
+      expect(screen.getByTestId(`staff-card-menu-${STAFF_1}`)).toBeTruthy();
     });
 
     await fireEvent.press(screen.getByTestId(`staff-card-menu-${STAFF_1}`));

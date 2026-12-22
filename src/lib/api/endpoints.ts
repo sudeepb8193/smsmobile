@@ -244,4 +244,109 @@ export const API_ENDPOINTS = {
     DELETE: '/storage',
     FILE: '/storage/file',
   },
+  SERVICE_CATEGORIES: {
+    TREE: '/service-categories/tree',
+    CHECK_SLUG: '/service-categories/check-slug',
+    REORDER: '/service-categories/reorder',
+    LIST_CREATE: '/service-categories',
+    BY_ID: (id: string) => `/service-categories/${encodeURIComponent(id)}`,
+    STATUS: (id: string) => `/service-categories/${encodeURIComponent(id)}/status`,
+    BRANCH_SETTINGS: (id: string, branchId: string) =>
+      `/service-categories/${encodeURIComponent(id)}/branches/${encodeURIComponent(branchId)}`,
+    MEDIA: (id: string) => `/service-categories/${encodeURIComponent(id)}/media`,
+    MEDIA_BY_ID: (id: string, mediaId: string) =>
+      `/service-categories/${encodeURIComponent(id)}/media/${encodeURIComponent(mediaId)}`,
+  },
+  SERVICES: {
+    LIST_CREATE: '/services',
+    CHECK_SLUG: '/services/check-slug',
+    RESOLVE_PRICE: '/services/resolve-price',
+    BULK_PRICE_ADJUSTMENT: '/services/bulk-price-adjustment',
+    BY_ID: (id: string) => `/services/${encodeURIComponent(id)}`,
+    QUICK_PRICE: (id: string) => `/services/${encodeURIComponent(id)}/quick-price`,
+    QUICK_STATUS: (id: string) => `/services/${encodeURIComponent(id)}/quick-status`,
+    PRICING: (id: string) => `/services/${encodeURIComponent(id)}/pricing`,
+    PRICING_BY_ID: (id: string, overrideId: string) =>
+      `/services/${encodeURIComponent(id)}/pricing/${encodeURIComponent(overrideId)}`,
+    MEDIA: (id: string) => `/services/${encodeURIComponent(id)}/media`,
+    MEDIA_BY_ID: (id: string, mediaId: string) =>
+      `/services/${encodeURIComponent(id)}/media/${encodeURIComponent(mediaId)}`,
+    MEDIA_REORDER: (id: string) => `/services/${encodeURIComponent(id)}/media/reorder`,
+    BRANCH_AVAILABILITY: (id: string) =>
+      `/services/${encodeURIComponent(id)}/branch-availability`,
+    COMMISSION: (id: string) => `/services/${encodeURIComponent(id)}/commission`,
+    REQUIRED_PRODUCTS: (id: string) =>
+      `/services/${encodeURIComponent(id)}/required-products`,
+    REQUIRED_PRODUCT_BY_ID: (id: string, mappingId: string) =>
+      `/services/${encodeURIComponent(id)}/required-products/${encodeURIComponent(mappingId)}`,
+    REQUIRED_RESOURCES: (id: string) =>
+      `/services/${encodeURIComponent(id)}/required-resources`,
+    REQUIRED_RESOURCE_BY_ID: (id: string, mappingId: string) =>
+      `/services/${encodeURIComponent(id)}/required-resources/${encodeURIComponent(mappingId)}`,
+  },
+  RESOURCES: {
+    TYPES: '/resource-types',
+  },
+  SERVICE_PACKAGES: {
+    LIST_CREATE: '/service-packages',
+    CHECK_SLUG: '/service-packages/check-slug',
+    ANALYTICS_SUMMARY: '/service-packages/analytics/summary',
+    LOOKUP_CUSTOMERS: '/service-packages/lookup/customers',
+    LOOKUP_STAFF: '/service-packages/lookup/staff',
+    PURCHASES: '/service-packages/purchases',
+    PURCHASES_EXPIRING: '/service-packages/purchases/expiring',
+    PURCHASES_RECONCILE_EXPIRY: '/service-packages/purchases/reconcile-expiry',
+    PURCHASE_BY_ID: (purchaseId: string) =>
+      `/service-packages/purchases/${encodeURIComponent(purchaseId)}`,
+    PURCHASE_CANCELLATION_PREVIEW: (purchaseId: string) =>
+      `/service-packages/purchases/${encodeURIComponent(purchaseId)}/cancellation-preview`,
+    PURCHASE_CANCEL: (purchaseId: string) =>
+      `/service-packages/purchases/${encodeURIComponent(purchaseId)}/cancel`,
+    PURCHASE_REDEEM: (purchaseId: string) =>
+      `/service-packages/purchases/${encodeURIComponent(purchaseId)}/redeem`,
+    PURCHASE_REVERSE_LOG: (purchaseId: string, usageLogId: string) =>
+      `/service-packages/purchases/${encodeURIComponent(purchaseId)}/usage-logs/${encodeURIComponent(usageLogId)}/reverse`,
+    CUSTOMER_PURCHASES: (customerId: string) =>
+      `/service-packages/customers/${encodeURIComponent(customerId)}/purchases`,
+    CUSTOMER_ELIGIBLE: (customerId: string) =>
+      `/service-packages/customers/${encodeURIComponent(customerId)}/eligible-packages`,
+    BY_ID: (id: string) => `/service-packages/${encodeURIComponent(id)}`,
+    STATUS: (id: string) => `/service-packages/${encodeURIComponent(id)}/status`,
+    MEDIA: (id: string) => `/service-packages/${encodeURIComponent(id)}/media`,
+    COMPOSITION: (id: string) =>
+      `/service-packages/${encodeURIComponent(id)}/composition`,
+    ITEMS: (id: string) => `/service-packages/${encodeURIComponent(id)}/items`,
+    ITEM_BY_ID: (id: string, itemId: string) =>
+      `/service-packages/${encodeURIComponent(id)}/items/${encodeURIComponent(itemId)}`,
+    BRANCH_AVAILABILITY: (id: string) =>
+      `/service-packages/${encodeURIComponent(id)}/branch-availability`,
+    SELL: (id: string) => `/service-packages/${encodeURIComponent(id)}/sell`,
+  },
+  CUSTOMER_PORTAL_PACKAGES: {
+    LINK_INITIATE: '/customer-portal/packages/link/initiate',
+    LINK_VERIFY: '/customer-portal/packages/link/verify',
+    MY_LIST: '/customer-portal/packages/my',
+    MY_DETAIL: (purchaseId: string) =>
+      `/customer-portal/packages/my/${encodeURIComponent(purchaseId)}`,
+  },
+  ADDONS: {
+    LIST_CREATE: '/addons',
+    CHECK_SLUG: '/addons/check-slug',
+    PRODUCTS_SEARCH: '/addons/products/search',
+    SERVICES_SEARCH: '/addons/services/search',
+    ELIGIBLE: '/addons/eligible',
+    BY_ID: (id: string) => `/addons/${encodeURIComponent(id)}`,
+    STATUS: (id: string) => `/addons/${encodeURIComponent(id)}/status`,
+    IMAGE: (id: string) => `/addons/${encodeURIComponent(id)}/image`,
+    SERVICES: (id: string) => `/addons/${encodeURIComponent(id)}/services`,
+    SERVICE_BY_ID: (id: string, serviceId: string) =>
+      `/addons/${encodeURIComponent(id)}/services/${encodeURIComponent(serviceId)}`,
+    BRANCH_AVAILABILITY: (id: string) =>
+      `/addons/${encodeURIComponent(id)}/branch-availability`,
+    STOCK_STATUS: (id: string) =>
+      `/addons/${encodeURIComponent(id)}/stock-status`,
+    COMMISSION: (id: string) => `/addons/${encodeURIComponent(id)}/commission`,
+    COMMISSION_EVALUATE: (id: string) =>
+      `/addons/${encodeURIComponent(id)}/commission/evaluate`,
+  },
 } as const;

@@ -30,17 +30,28 @@ export function SMSSwitch({
 }: SMSSwitchProps) {
   const theme = useSmsTheme();
 
+  const handleToggle = (next: boolean) => {
+    if (disabled || next === value) return;
+    onValueChange(next);
+  };
+
   return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityLabel={label ?? 'Toggle switch'}
-      accessibilityState={{ checked: value, disabled }}
-      disabled={disabled}
-      onPress={() => onValueChange(!value)}
-      style={[styles.row, { opacity: disabled ? 0.55 : 1 }, style]}
+    <View
+      style={[
+        styles.row,
+        !(label || description) ? styles.compactRow : null,
+        { opacity: disabled ? 0.55 : 1 },
+        style,
+      ]}
     >
-      {(label || description) ? (
-        <View style={styles.textWrap}>
+      {label || description ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={label ?? 'Toggle switch'}
+          disabled={disabled}
+          onPress={() => handleToggle(!value)}
+          style={styles.textWrap}
+        >
           {label ? (
             <Text
               style={{
@@ -64,22 +75,26 @@ export function SMSSwitch({
               {description}
             </Text>
           ) : null}
-        </View>
+        </Pressable>
       ) : null}
 
       <Switch
         testID={testID}
+        accessibilityRole="switch"
+        accessibilityLabel={label ?? 'Toggle switch'}
+        accessibilityState={{ checked: value, disabled }}
         value={value}
-        onValueChange={onValueChange}
+        onValueChange={handleToggle}
         disabled={disabled}
         trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
         thumbColor="#FFFFFF"
       />
-    </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
+  compactRow: { minHeight: 34 },
   textWrap: { flex: 1, marginRight: 12 },
 });

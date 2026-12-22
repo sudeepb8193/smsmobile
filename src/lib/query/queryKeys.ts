@@ -242,4 +242,128 @@ export const queryKeys = {
         extra ?? {},
       ] as const,
   },
+  serviceCategories: {
+    all: ['serviceCategories'] as const,
+    tree: (
+      orgId?: string | null,
+      branchId?: string | null,
+      extra?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.serviceCategories.all,
+        'tree',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        extra ?? {},
+      ] as const,
+    detail: (orgId?: string | null, id?: string | null) =>
+      [...queryKeys.serviceCategories.all, 'detail', orgId ?? 'default', id ?? 'none'] as const,
+    branchSettings: (
+      orgId?: string | null,
+      categoryId?: string | null,
+      branchId?: string | null,
+    ) =>
+      [
+        ...queryKeys.serviceCategories.all,
+        'branchSettings',
+        orgId ?? 'default',
+        categoryId ?? 'none',
+        branchId ?? 'none',
+      ] as const,
+  },
+  services: {
+    all: ['services'] as const,
+    lists: () => [...queryKeys.services.all, 'list'] as const,
+    list: (
+      orgId?: string | null,
+      branchId?: string | null,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.services.lists(),
+        orgId ?? 'default',
+        branchId ?? 'all',
+        params ?? {},
+      ] as const,
+    details: () => [...queryKeys.services.all, 'detail'] as const,
+    detail: (
+      id: string,
+      orgId?: string | null,
+      branchId?: string | null,
+    ) =>
+      [
+        ...queryKeys.services.details(),
+        id,
+        orgId ?? 'default',
+        branchId ?? 'all',
+      ] as const,
+    pricing: (id: string, orgId?: string | null) =>
+      [...queryKeys.services.detail(id, orgId), 'pricing'] as const,
+    availability: (id: string, orgId?: string | null) =>
+      [...queryKeys.services.detail(id, orgId), 'availability'] as const,
+    commission: (id: string, orgId?: string | null) =>
+      [...queryKeys.services.detail(id, orgId), 'commission'] as const,
+    products: (id: string, orgId?: string | null) =>
+      [...queryKeys.services.detail(id, orgId), 'products'] as const,
+    resources: (id: string, orgId?: string | null) =>
+      [...queryKeys.services.detail(id, orgId), 'resources'] as const,
+  },
+  resourceTypes: {
+    all: ['resourceTypes'] as const,
+    list: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.resourceTypes.all, orgId ?? 'default', params ?? {}] as const,
+  },
+  servicePackages: {
+    all: ['servicePackages'] as const,
+    lists: () => [...queryKeys.servicePackages.all, 'list'] as const,
+    list: (params?: Record<string, unknown>) =>
+      [...queryKeys.servicePackages.lists(), params ?? {}] as const,
+    detail: (id: string) =>
+      [...queryKeys.servicePackages.all, 'detail', id] as const,
+    composition: (id: string) =>
+      [...queryKeys.servicePackages.all, 'composition', id] as const,
+    branchAvailability: (id: string) =>
+      [...queryKeys.servicePackages.all, 'branchAvailability', id] as const,
+    purchases: (params?: Record<string, unknown>) =>
+      [...queryKeys.servicePackages.all, 'purchases', params ?? {}] as const,
+    purchaseDetail: (purchaseId: string) =>
+      [...queryKeys.servicePackages.all, 'purchaseDetail', purchaseId] as const,
+    customerPurchases: (
+      customerId: string,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.servicePackages.all,
+        'customerPurchases',
+        customerId,
+        params ?? {},
+      ] as const,
+    expiring: (params?: Record<string, unknown>) =>
+      [...queryKeys.servicePackages.all, 'expiring', params ?? {}] as const,
+    analytics: (params?: Record<string, unknown>) =>
+      [...queryKeys.servicePackages.all, 'analytics', params ?? {}] as const,
+    portalMy: (params?: Record<string, unknown>) =>
+      ['customerPortalPackages', 'my', params ?? {}] as const,
+    portalDetail: (purchaseId: string) =>
+      ['customerPortalPackages', 'detail', purchaseId] as const,
+  },
+  addons: {
+    all: ['addons'] as const,
+    lists: () => [...queryKeys.addons.all, 'list'] as const,
+    list: (params?: Record<string, unknown>) =>
+      [...queryKeys.addons.lists(), params ?? {}] as const,
+    details: () => [...queryKeys.addons.all, 'detail'] as const,
+    detail: (id: string) => [...queryKeys.addons.details(), id] as const,
+    services: (id: string) => [...queryKeys.addons.all, 'services', id] as const,
+    branchAvailability: (id: string) =>
+      [...queryKeys.addons.all, 'branchAvailability', id] as const,
+    stockStatus: (id: string) =>
+      [...queryKeys.addons.all, 'stockStatus', id] as const,
+    commission: (id: string) =>
+      [...queryKeys.addons.all, 'commission', id] as const,
+    productSearch: (search: string) =>
+      [...queryKeys.addons.all, 'productSearch', search] as const,
+    serviceSearch: (search: string) =>
+      [...queryKeys.addons.all, 'serviceSearch', search] as const,
+  },
 } as const;

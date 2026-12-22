@@ -6,7 +6,10 @@ import {
   StyleSheet,
   Text,
   View,
+  type FlatListProps,
   type ListRenderItem,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
@@ -15,6 +18,7 @@ import { useSmsTheme } from '@/theme';
 import { SMSButton, SMSSkeletonCard } from '@/components/ui';
 import { SMSEmptyState, SMSErrorState } from '@/components/feedback';
 import { normalizeApiError } from '@/lib/api/errors';
+import { useCollapsibleHeaderScroll } from './CollapsibleHeaderContext';
 
 export interface SMSInfiniteListProps<TItem> {
   data: readonly TItem[];
@@ -48,6 +52,8 @@ export interface SMSInfiniteListProps<TItem> {
   style?: StyleProp<ViewStyle>;
   testID?: string;
   footerExtra?: ReactNode;
+  onScroll?: FlatListProps<TItem>['onScroll'];
+  onContentSizeChange?: FlatListProps<TItem>['onContentSizeChange'];
 }
 
 /**
@@ -87,9 +93,22 @@ export function SMSInfiniteList<TItem>({
   style,
   testID,
   footerExtra,
+  onScroll,
+  onContentSizeChange,
 }: SMSInfiniteListProps<TItem>) {
   const theme = useSmsTheme();
   const insets = useSafeAreaInsets();
+  const headerScroll = useCollapsibleHeaderScroll();
+
+  const handleListScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    headerScroll?.onScroll(event);
+    onScroll?.(event);
+  };
+
+  const handleListContentSizeChange = (width: number, height: number) => {
+    headerScroll?.onContentSizeChange(width, height);
+    onContentSizeChange?.(width, height);
+  };
 
   const handleEndReached = () => {
     if (!hasNextPage || isFetchingNextPage || isLoading || isFetchNextPageError) {
@@ -232,6 +251,11 @@ export function SMSInfiniteList<TItem>({
       windowSize={7}
       onEndReachedThreshold={onEndReachedThreshold}
       onEndReached={handleEndReached}
+      scrollEventThrottle={headerScroll?.scrollEventThrottle ?? 16}
+      onScroll={headerScroll || onScroll ? handleListScroll : undefined}
+      onContentSizeChange={
+        headerScroll || onContentSizeChange ? handleListContentSizeChange : undefined
+      }
       refreshControl={
         onRefresh ? (
           <RefreshControl
