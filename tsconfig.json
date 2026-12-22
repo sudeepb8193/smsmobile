@@ -16,9 +16,14 @@
     "noUncheckedIndexedAccess": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "types": ["jest", "node"],
+    "types": [
+      "jest",
+      "node"
+    ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
@@ -27,8 +32,6 @@
     "_tests_/**/*.ts",
     "_tests_/**/*.tsx",
     "app.config.ts",
-    "jest.setup.ts",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts"
+    "jest.setup.ts"
   ]
 }

@@ -8,14 +8,17 @@ import {
   CalendarDays,
   CalendarRange,
   Clock,
+  Layers,
   ListChecks,
   LogOut,
+  Package,
   Palette,
   Plus,
   Scissors,
   Settings,
   Settings2,
   Shield,
+  Sparkles,
   Store,
   User,
   UserCheck,
@@ -116,6 +119,50 @@ export function StaffHomeScreen() {
       ],
       requiredPermission: 'staff_leave.view',
     });
+  const canManageServiceCategories = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'service_categories.view',
+  });
+  const canManageServices = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'services.view',
+  });
+  const canManageServicePackages =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+      ],
+      requiredPermission: 'service_packages.view',
+    });
+  const canManageAddons =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+        OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+        OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+      ],
+      requiredPermission: 'addons.view',
+    });
 
   const saOrgsQuery = useSuperAdminOrganisationsQuery(
     { search: '', status: 'all', plan: 'all', operatingMode: 'all', page: 1, limit: 5 },
@@ -189,6 +236,26 @@ export function StaffHomeScreen() {
               variant="secondary"
               leftIcon={<UserCheck size={16} color={theme.colors.primary} />}
               onPress={() => router.push('/(staff)/employees' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageServiceCategories ? (
+            <SMSButton
+              testID="sa-open-service-categories-button"
+              title="Service Categories"
+              variant="secondary"
+              leftIcon={<Scissors size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/service-categories' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageServices ? (
+            <SMSButton
+              testID="sa-open-services-button"
+              title="Services"
+              variant="secondary"
+              leftIcon={<Sparkles size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/services' as never)}
               fullWidth
             />
           ) : null}
@@ -329,6 +396,46 @@ export function StaffHomeScreen() {
             fullWidth
           />
         ) : null}
+        {canManageServiceCategories ? (
+          <SMSButton
+            testID="staff-home-service-categories-button"
+            title="Service Categories"
+            variant="secondary"
+            leftIcon={<Scissors size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/service-categories' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageServices ? (
+          <SMSButton
+            testID="staff-home-services-button"
+            title="Services"
+            variant="secondary"
+            leftIcon={<Sparkles size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/services' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageServicePackages ? (
+          <SMSButton
+            testID="staff-home-service-packages-button"
+            title="Service Packages"
+            variant="secondary"
+            leftIcon={<Package size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/service-packages' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageAddons ? (
+          <SMSButton
+            testID="staff-home-addons-button"
+            title="Add-on Management"
+            variant="secondary"
+            leftIcon={<Layers size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/addons' as never)}
+            fullWidth
+          />
+        ) : null}
         {isServiceStaffOnly && can('staff_leave.view') ? (
           <SMSButton
             testID="staff-home-my-leave-button"
@@ -417,6 +524,50 @@ export function StaffMoreScreen() {
         OFFICIAL_ROLE_SLUGS.FRONT_DESK,
       ],
       requiredPermission: 'staff_leave.view',
+    });
+  const canManageServiceCategories = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'service_categories.view',
+  });
+  const canManageServices = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'services.view',
+  });
+  const canManageServicePackages =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+        OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+        OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+      ],
+      requiredPermission: 'service_packages.view',
+    });
+  const canManageAddons =
+    !isSuperAdmin &&
+    canAccessRoute({
+      allowedRoles: [
+        OFFICIAL_ROLE_SLUGS.OWNER,
+        OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+        OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+        OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+        OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+      ],
+      requiredPermission: 'addons.view',
     });
   const canSeeCalendar = canAny(['appointments.view', 'staff_schedule.view']);
   const canSeeQueue = canAny(['appointments.view', 'pos.view']);
@@ -543,6 +694,24 @@ export function StaffMoreScreen() {
                 subtitle="Employee directory, onboarding, profiles & branches"
                 icon={({ color, size }) => <UserCheck size={size} color={color} />}
                 onPress={() => router.push('/(staff)/employees' as never)}
+              />
+            ) : null}
+            {canManageServiceCategories ? (
+              <SMSMenuItem
+                testID="more-sa-service-categories-button"
+                title="Service Categories"
+                subtitle="Taxonomy hierarchy, branch availability & portal media"
+                icon={({ color, size }) => <Scissors size={size} color={color} />}
+                onPress={() => router.push('/(staff)/service-categories' as never)}
+              />
+            ) : null}
+            {canManageServices ? (
+              <SMSMenuItem
+                testID="more-sa-services-button"
+                title="Services"
+                subtitle="Master catalog, branch pricing, media, BOM & resources"
+                icon={({ color, size }) => <Sparkles size={size} color={color} />}
+                onPress={() => router.push('/(staff)/services' as never)}
               />
             ) : null}
           </>
@@ -691,6 +860,42 @@ export function StaffMoreScreen() {
                 subtitle="Policies, approvals, balances & blackout windows"
                 icon={({ color, size }) => <CalendarCheck2 size={size} color={color} />}
                 onPress={() => router.push('/(staff)/leave' as never)}
+              />
+            ) : null}
+            {canManageServiceCategories ? (
+              <SMSMenuItem
+                testID="more-service-categories-button"
+                title="Service Categories"
+                subtitle="Taxonomy hierarchy, branch availability & portal media"
+                icon={({ color, size }) => <Scissors size={size} color={color} />}
+                onPress={() => router.push('/(staff)/service-categories' as never)}
+              />
+            ) : null}
+            {canManageServices ? (
+              <SMSMenuItem
+                testID="more-services-button"
+                title="Services"
+                subtitle="Master catalog, branch pricing, media, BOM & resources"
+                icon={({ color, size }) => <Sparkles size={size} color={color} />}
+                onPress={() => router.push('/(staff)/services' as never)}
+              />
+            ) : null}
+            {canManageServicePackages ? (
+              <SMSMenuItem
+                testID="more-service-packages-button"
+                title="Service Packages"
+                subtitle="Bundled treatments, branch rules & customer balances"
+                icon={({ color, size }) => <Package size={size} color={color} />}
+                onPress={() => router.push('/(staff)/service-packages' as never)}
+              />
+            ) : null}
+            {canManageAddons ? (
+              <SMSMenuItem
+                testID="more-addons-button"
+                title="Add-on Management"
+                subtitle="Service extras, checkout upsells, service rules & commissions"
+                icon={({ color, size }) => <Layers size={size} color={color} />}
+                onPress={() => router.push('/(staff)/addons' as never)}
               />
             ) : null}
             {isServiceStaffOnly && can('staff_leave.view') ? (

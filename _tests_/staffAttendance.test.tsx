@@ -611,7 +611,9 @@ describe('Module 08 — Staff Attendance (Web Parity + RBAC)', () => {
       seedAuth(accountantUser);
     });
     await renderWithProviders(<StaffAttendanceWorkspaceScreen />);
-    expect(screen.getByTestId('attendance-overview-tab')).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByTestId('attendance-overview-tab')).toBeTruthy();
+    });
 
     await act(async () => {
       seedAuth(serviceStaffUser);

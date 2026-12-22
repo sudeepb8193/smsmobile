@@ -109,7 +109,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
   ],
   experiments: {
-    typedRoutes: true,
+    // Disabled because OneDrive Files On-Demand reparse tags cause Expo's route scanner
+    // to omit cloud-backed route files from .expo/types/router.d.ts.
+    typedRoutes: false,
   },
   extra: {
     appEnv: APP_ENV,

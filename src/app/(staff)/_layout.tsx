@@ -40,6 +40,19 @@ export default function StaffLayout() {
         <Stack.Screen name="employees/[id]" />
         <Stack.Screen name="scheduling/index" />
         <Stack.Screen name="scheduling/my-schedule" />
+        <Stack.Screen name="service-categories/index" />
+        <Stack.Screen name="services/index" />
+        <Stack.Screen name="services/create" />
+        <Stack.Screen name="services/[id]/index" />
+        <Stack.Screen name="services/[id]/edit" />
+        <Stack.Screen name="service-packages/index" />
+        <Stack.Screen name="service-packages/create" />
+        <Stack.Screen name="service-packages/purchases" />
+        <Stack.Screen name="service-packages/expiring" />
+        <Stack.Screen name="service-packages/[id]/index" />
+        <Stack.Screen name="service-packages/[id]/edit" />
+        <Stack.Screen name="addons/index" />
+        <Stack.Screen name="addons/[id]/index" />
       </Stack>
     </StaffProtectedGate>
   );

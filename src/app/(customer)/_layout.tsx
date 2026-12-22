@@ -7,6 +7,7 @@ export default function CustomerLayout() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="book" />
+        <Stack.Screen name="packages/index" />
       </Stack>
     </CustomerProtectedGate>
   );
