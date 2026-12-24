@@ -286,6 +286,28 @@ export const API_ENDPOINTS = {
   },
   RESOURCES: {
     TYPES: '/resource-types',
+    TYPE_BY_ID: (id: string) => `/resource-types/${encodeURIComponent(id)}`,
+    TYPE_STATUS: (id: string) =>
+      `/resource-types/${encodeURIComponent(id)}/status`,
+    LIST_CREATE: '/resources',
+    OVERVIEW: '/resources/overview',
+    AVAILABILITY: '/resources/availability',
+    BULK: '/resources/bulk',
+    BY_ID: (id: string) => `/resources/${encodeURIComponent(id)}`,
+    STATUS: (id: string) => `/resources/${encodeURIComponent(id)}/status`,
+    RESOURCE_AVAILABILITY: (id: string) =>
+      `/resources/${encodeURIComponent(id)}/availability`,
+    RESOURCE_MAINTENANCE: (id: string) =>
+      `/resources/${encodeURIComponent(id)}/maintenance`,
+    BLOCKS: '/resource-blocks',
+    BLOCKS_BULK: '/resource-blocks/bulk',
+    BLOCKS_CONFLICTS: '/resource-blocks/check-conflicts',
+    BLOCK_BY_ID: (id: string) => `/resource-blocks/${encodeURIComponent(id)}`,
+    MAINTENANCE: '/resource-maintenance',
+    MAINTENANCE_BY_ID: (id: string) =>
+      `/resource-maintenance/${encodeURIComponent(id)}`,
+    MAINTENANCE_STATUS: (id: string) =>
+      `/resource-maintenance/${encodeURIComponent(id)}/status`,
   },
   SERVICE_PACKAGES: {
     LIST_CREATE: '/service-packages',
@@ -348,5 +370,108 @@ export const API_ENDPOINTS = {
     COMMISSION: (id: string) => `/addons/${encodeURIComponent(id)}/commission`,
     COMMISSION_EVALUATE: (id: string) =>
       `/addons/${encodeURIComponent(id)}/commission/evaluate`,
+  },
+  CUSTOMERS: {
+    LIST_CREATE: '/customers',
+    DUPLICATE_CHECK: '/customers/duplicate-check',
+    TAG_SUGGESTIONS: '/customers/tags/suggestions',
+    EXPORT: '/customers/export',
+    QUICK_ADD: '/customers/quick-add',
+    MERGE: '/customers/merge',
+    VERIFY_EMAIL_CONFIRM: '/customers/verify-email/confirm',
+    BY_ID: (id: string) => `/customers/${encodeURIComponent(id)}`,
+    STATUS: (id: string) => `/customers/${encodeURIComponent(id)}/status`,
+    VERIFY_EMAIL_SEND: (id: string) =>
+      `/customers/${encodeURIComponent(id)}/verify-email/send`,
+    VERIFY_PHONE_SEND: (id: string) =>
+      `/customers/${encodeURIComponent(id)}/verify-phone/send`,
+    VERIFY_PHONE_CONFIRM: (id: string) =>
+      `/customers/${encodeURIComponent(id)}/verify-phone/confirm`,
+    ADDRESSES: (id: string) =>
+      `/customers/${encodeURIComponent(id)}/addresses`,
+    ADDRESS_BY_ID: (id: string, addressId: string) =>
+      `/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
+    PREFERENCES: (id: string) =>
+      `/customers/${encodeURIComponent(id)}/preferences`,
+    NOTES: (id: string) => `/customers/${encodeURIComponent(id)}/notes`,
+    TAGS: (id: string) => `/customers/${encodeURIComponent(id)}/tags`,
+    TAG_BY_ID: (id: string, tagId: string) =>
+      `/customers/${encodeURIComponent(id)}/tags/${encodeURIComponent(tagId)}`,
+    MERGE_PREVIEW: (survivingId: string, mergedId: string) =>
+      `/customers/${encodeURIComponent(survivingId)}/merge-preview/${encodeURIComponent(mergedId)}`,
+    TIMELINE: (id: string) => `/customers/${encodeURIComponent(id)}/timeline`,
+    TIMELINE_EVENT_DETAILS: (id: string, eventId: string) =>
+      `/customers/${encodeURIComponent(id)}/timeline/${encodeURIComponent(eventId)}/details`,
+    FAVORITES: (id: string) => `/customers/${encodeURIComponent(id)}/favorites`,
+    FAVORITE_CONFIRM: (id: string, favoriteId: string) =>
+      `/customers/${encodeURIComponent(id)}/favorites/${encodeURIComponent(favoriteId)}/confirm`,
+    FAVORITE_DISMISS: (id: string, favoriteId: string) =>
+      `/customers/${encodeURIComponent(id)}/favorites/${encodeURIComponent(favoriteId)}/dismiss`,
+    FAVORITE_BY_ID: (id: string, favoriteId: string) =>
+      `/customers/${encodeURIComponent(id)}/favorites/${encodeURIComponent(favoriteId)}`,
+    METRICS: (id: string) => `/customers/${encodeURIComponent(id)}/metrics`,
+    METRICS_RECALCULATE: (id: string) =>
+      `/customers/${encodeURIComponent(id)}/metrics/recalculate`,
+  },
+  ADDRESS_AUTOCOMPLETE: {
+    SUGGESTIONS: '/address-autocomplete/suggestions',
+    DETAILS: '/address-autocomplete/details',
+  },
+  CRM: {
+    SEGMENTS: '/crm/segments',
+    SEGMENT_BY_ID: (segmentId: string) =>
+      `/crm/segments/${encodeURIComponent(segmentId)}`,
+    SEGMENT_RECALCULATE: (segmentId: string) =>
+      `/crm/segments/${encodeURIComponent(segmentId)}/recalculate`,
+    SEGMENT_MEMBERS: (segmentId: string) =>
+      `/crm/segments/${encodeURIComponent(segmentId)}/members`,
+    SEGMENT_MEMBER_BY_ID: (segmentId: string, customerId: string) =>
+      `/crm/segments/${encodeURIComponent(segmentId)}/members/${encodeURIComponent(customerId)}`,
+    QUARANTINE_REFUNDS: '/crm/quarantine/refunds',
+    QUARANTINE_RESOLVE: (quarantineId: string) =>
+      `/crm/quarantine/refunds/${encodeURIComponent(quarantineId)}/resolve`,
+  },
+  CUSTOMER_PORTAL: {
+    PROFILE: '/customer-portal/profile',
+    PHOTO: '/customer-portal/profile/photo',
+    ADDRESSES: '/customer-portal/profile/addresses',
+    ADDRESS_BY_ID: (addressId: string) =>
+      `/customer-portal/profile/addresses/${encodeURIComponent(addressId)}`,
+    CRM_TIMELINE: '/customer-portal/crm/timeline',
+    CRM_TIMELINE_DETAIL: (eventId: string) =>
+      `/customer-portal/crm/timeline/${encodeURIComponent(eventId)}/details`,
+    CRM_FAVORITES: '/customer-portal/crm/favorites',
+    CRM_FAVORITE_TARGETS: '/customer-portal/crm/favorites/targets',
+    CRM_FAVORITE_CONFIRM: (favoriteId: string) =>
+      `/customer-portal/crm/favorites/${encodeURIComponent(favoriteId)}/confirm`,
+    CRM_FAVORITE_DISMISS: (favoriteId: string) =>
+      `/customer-portal/crm/favorites/${encodeURIComponent(favoriteId)}/dismiss`,
+    CRM_FAVORITE_BY_ID: (favoriteId: string) =>
+      `/customer-portal/crm/favorites/${encodeURIComponent(favoriteId)}`,
+    CRM_SUMMARY: '/customer-portal/crm/summary',
+  },
+  LEADS: {
+    DASHBOARD: '/leads/dashboard',
+    LIST_CREATE: '/leads',
+    KANBAN: '/leads/kanban',
+    MY_LEADS: '/leads/my-leads',
+    DUE_FOLLOWUPS: '/leads/due-followups',
+    CUSTOMER_MATCH: '/leads/customer-match',
+    SETTINGS: '/leads/settings',
+    LOOKUP_BRANCHES: '/leads/lookup/branches',
+    LOOKUP_SERVICES: '/leads/lookup/services',
+    LOOKUP_STAFF: '/leads/lookup/staff',
+    ASSIGN_PREVIEW: '/leads/assign-preview',
+    BULK_ASSIGN: '/leads/bulk-assign',
+    BY_ID: (id: string) => `/leads/${encodeURIComponent(id)}`,
+    ASSIGN: (id: string) => `/leads/${encodeURIComponent(id)}/assign`,
+    ASSIGNMENTS: (id: string) => `/leads/${encodeURIComponent(id)}/assignments`,
+    FOLLOWUPS: (id: string) => `/leads/${encodeURIComponent(id)}/followups`,
+    STATUS: (id: string) => `/leads/${encodeURIComponent(id)}/status`,
+    CONVERSION_PREVIEW: (id: string) =>
+      `/leads/${encodeURIComponent(id)}/conversion-preview`,
+    CONVERT: (id: string) => `/leads/${encodeURIComponent(id)}/convert`,
+    MARK_LOST: (id: string) => `/leads/${encodeURIComponent(id)}/mark-lost`,
+    REOPEN: (id: string) => `/leads/${encodeURIComponent(id)}/reopen`,
   },
 } as const;

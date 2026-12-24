@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useCallback, useEffect, type ReactNode } from 'react';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -70,21 +70,25 @@ export function AppProviders({ children }: { children: ReactNode }) {
   const density = useUiStore((s) => s.density);
   const smoothAnimations = useUiStore((s) => s.smoothAnimations);
   const boldFocusRings = useUiStore((s) => s.boldFocusRings);
-  const status = useAuthStore((s) => s.status);
   const restoreSession = useAuthStore((s) => s.restoreSession);
 
   useEffect(() => {
     void restoreSession(apiClient, secureStore);
   }, [restoreSession]);
 
+  const handleRootLayout = useCallback(() => {
+    void SplashScreen.hideAsync().catch(() => undefined);
+  }, []);
+
   useEffect(() => {
-    if (status !== 'INITIALIZING') {
+    const timer = setTimeout(() => {
       void SplashScreen.hideAsync().catch(() => undefined);
-    }
-  }, [status]);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={{ flex: 1 }} onLayout={handleRootLayout}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <SmsThemeProvider

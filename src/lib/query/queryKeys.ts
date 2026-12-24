@@ -313,6 +313,97 @@ export const queryKeys = {
     list: (orgId?: string | null, params?: Record<string, unknown>) =>
       [...queryKeys.resourceTypes.all, orgId ?? 'default', params ?? {}] as const,
   },
+  resources: {
+    all: ['resources'] as const,
+    overview: (orgId?: string | null, branchId?: string | null) =>
+      [
+        ...queryKeys.resources.all,
+        'overview',
+        orgId ?? 'default',
+        branchId ?? 'all',
+      ] as const,
+    availability: (
+      orgId?: string | null,
+      branchId?: string | null,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.resources.all,
+        'availability',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        params ?? {},
+      ] as const,
+    types: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [
+        ...queryKeys.resources.all,
+        'types',
+        orgId ?? 'default',
+        params ?? {},
+      ] as const,
+    typeDetail: (orgId?: string | null, id?: string | null) =>
+      [
+        ...queryKeys.resources.all,
+        'typeDetail',
+        orgId ?? 'default',
+        id ?? 'none',
+      ] as const,
+    lists: () => [...queryKeys.resources.all, 'list'] as const,
+    list: (
+      orgId?: string | null,
+      branchId?: string | null,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.resources.lists(),
+        orgId ?? 'default',
+        branchId ?? 'all',
+        params ?? {},
+      ] as const,
+    detail: (orgId?: string | null, id?: string | null) =>
+      [
+        ...queryKeys.resources.all,
+        'detail',
+        orgId ?? 'default',
+        id ?? 'none',
+      ] as const,
+    blocks: (
+      orgId?: string | null,
+      branchId?: string | null,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.resources.all,
+        'blocks',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        params ?? {},
+      ] as const,
+    maintenance: (
+      orgId?: string | null,
+      branchId?: string | null,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.resources.all,
+        'maintenance',
+        orgId ?? 'default',
+        branchId ?? 'all',
+        params ?? {},
+      ] as const,
+    resourceMaintenance: (
+      orgId?: string | null,
+      resourceId?: string | null,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.resources.all,
+        'resourceMaintenance',
+        orgId ?? 'default',
+        resourceId ?? 'none',
+        params ?? {},
+      ] as const,
+  },
   servicePackages: {
     all: ['servicePackages'] as const,
     lists: () => [...queryKeys.servicePackages.all, 'list'] as const,
@@ -365,5 +456,91 @@ export const queryKeys = {
       [...queryKeys.addons.all, 'productSearch', search] as const,
     serviceSearch: (search: string) =>
       [...queryKeys.addons.all, 'serviceSearch', search] as const,
+  },
+  customers: {
+    all: ['customers'] as const,
+    lists: (orgId?: string | null) =>
+      [...queryKeys.customers.all, 'list', orgId ?? 'default'] as const,
+    list: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.customers.lists(orgId), params ?? {}] as const,
+    detail: (orgId?: string | null, id?: string) =>
+      [...queryKeys.customers.all, 'detail', orgId ?? 'default', id ?? ''] as const,
+    duplicateCheck: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.customers.all, 'duplicateCheck', orgId ?? 'default', params ?? {}] as const,
+    tagSuggestions: (orgId?: string | null, q?: string) =>
+      [...queryKeys.customers.all, 'tagSuggestions', orgId ?? 'default', q ?? ''] as const,
+    notes: (orgId?: string | null, id?: string, params?: Record<string, unknown>) =>
+      [...queryKeys.customers.all, 'notes', orgId ?? 'default', id ?? '', params ?? {}] as const,
+    mergePreview: (orgId?: string | null, survivingId?: string, mergedId?: string) =>
+      [
+        ...queryKeys.customers.all,
+        'mergePreview',
+        orgId ?? 'default',
+        survivingId ?? '',
+        mergedId ?? '',
+      ] as const,
+    timeline: (orgId?: string | null, id?: string, params?: Record<string, unknown>) =>
+      [...queryKeys.customers.all, 'timeline', orgId ?? 'default', id ?? '', params ?? {}] as const,
+    favorites: (orgId?: string | null, id?: string) =>
+      [...queryKeys.customers.all, 'favorites', orgId ?? 'default', id ?? ''] as const,
+    favoriteTargets: (orgId?: string | null) =>
+      [...queryKeys.customers.all, 'favoriteTargets', orgId ?? 'default'] as const,
+    metrics: (orgId?: string | null, id?: string) =>
+      [...queryKeys.customers.all, 'metrics', orgId ?? 'default', id ?? ''] as const,
+    segments: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.customers.all, 'segments', orgId ?? 'default', params ?? {}] as const,
+    segmentDetail: (orgId?: string | null, segmentId?: string) =>
+      [...queryKeys.customers.all, 'segmentDetail', orgId ?? 'default', segmentId ?? ''] as const,
+    segmentMembers: (
+      orgId?: string | null,
+      segmentId?: string,
+      params?: Record<string, unknown>,
+    ) =>
+      [
+        ...queryKeys.customers.all,
+        'segmentMembers',
+        orgId ?? 'default',
+        segmentId ?? '',
+        params ?? {},
+      ] as const,
+    quarantineRefunds: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [
+        ...queryKeys.customers.all,
+        'quarantineRefunds',
+        orgId ?? 'default',
+        params ?? {},
+      ] as const,
+    portalProfile: () => ['customers', 'portalProfile'] as const,
+    portalTimeline: (orgId?: string | null, params?: Record<string, unknown>) =>
+      ['customers', 'portalTimeline', orgId ?? 'default', params ?? {}] as const,
+    portalFavorites: (orgId?: string | null) =>
+      ['customers', 'portalFavorites', orgId ?? 'default'] as const,
+    portalFavoriteTargets: (orgId?: string | null) =>
+      ['customers', 'portalFavoriteTargets', orgId ?? 'default'] as const,
+    portalSummary: (orgId?: string | null) =>
+      ['customers', 'portalSummary', orgId ?? 'default'] as const,
+  },
+  leads: {
+    all: ['leads'] as const,
+    dashboard: (orgId?: string | null, branchId?: string | null) =>
+      [...queryKeys.leads.all, 'dashboard', orgId ?? 'default', branchId ?? 'all'] as const,
+    list: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.leads.all, 'list', orgId ?? 'default', params ?? {}] as const,
+    kanban: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.leads.all, 'kanban', orgId ?? 'default', params ?? {}] as const,
+    myLeads: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.leads.all, 'myLeads', orgId ?? 'default', params ?? {}] as const,
+    dueFollowUps: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.leads.all, 'dueFollowUps', orgId ?? 'default', params ?? {}] as const,
+    detail: (orgId?: string | null, id?: string) =>
+      [...queryKeys.leads.all, 'detail', orgId ?? 'default', id ?? ''] as const,
+    conversionPreview: (orgId?: string | null, id?: string) =>
+      [...queryKeys.leads.all, 'conversionPreview', orgId ?? 'default', id ?? ''] as const,
+    customerMatch: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.leads.all, 'customerMatch', orgId ?? 'default', params ?? {}] as const,
+    settings: (orgId?: string | null) =>
+      [...queryKeys.leads.all, 'settings', orgId ?? 'default'] as const,
+    lookups: (orgId?: string | null, branchId?: string | null) =>
+      [...queryKeys.leads.all, 'lookups', orgId ?? 'default', branchId ?? 'all'] as const,
   },
 } as const;
