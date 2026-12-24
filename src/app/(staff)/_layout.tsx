@@ -9,6 +9,15 @@ export default function StaffLayout() {
         <Stack.Screen name="appointments/new" />
         <Stack.Screen name="appointments/[id]" />
         <Stack.Screen name="customers/[id]" />
+        <Stack.Screen name="customers/new" />
+        <Stack.Screen name="customers/merge" />
+        <Stack.Screen name="customers/segments/index" />
+        <Stack.Screen name="customers/segments/[segmentId]" />
+        <Stack.Screen name="leads/index" />
+        <Stack.Screen name="leads/all" />
+        <Stack.Screen name="leads/my" />
+        <Stack.Screen name="leads/follow-ups" />
+        <Stack.Screen name="leads/[id]" />
         <Stack.Screen name="attendance/index" />
         <Stack.Screen name="attendance/my-attendance" />
         <Stack.Screen name="attendance/kiosk" />
@@ -53,6 +62,12 @@ export default function StaffLayout() {
         <Stack.Screen name="service-packages/[id]/edit" />
         <Stack.Screen name="addons/index" />
         <Stack.Screen name="addons/[id]/index" />
+        <Stack.Screen name="resources/index" />
+        <Stack.Screen name="resources/types" />
+        <Stack.Screen name="resources/instances" />
+        <Stack.Screen name="resources/availability" />
+        <Stack.Screen name="resources/maintenance" />
+        <Stack.Screen name="resources/[id]/index" />
       </Stack>
     </StaffProtectedGate>
   );

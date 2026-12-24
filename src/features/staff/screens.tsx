@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
+  Armchair,
   ArrowLeftRight,
   Building2,
   CalendarCheck2,
@@ -20,6 +21,7 @@ import {
   Shield,
   Sparkles,
   Store,
+  Target,
   User,
   UserCheck,
   Users,
@@ -163,6 +165,47 @@ export function StaffHomeScreen() {
       ],
       requiredPermission: 'addons.view',
     });
+  const canManageResources = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+    ],
+    requiredPermission: 'resource.view',
+  });
+  const canManageCustomers = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+      OFFICIAL_ROLE_SLUGS.ACCOUNTANT,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'customers.view',
+  });
+  const canManageCustomerSegments = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'customer_crm.segments_view',
+  });
+  const canManageLeads = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'leads.view',
+  });
 
   const saOrgsQuery = useSuperAdminOrganisationsQuery(
     { search: '', status: 'all', plan: 'all', operatingMode: 'all', page: 1, limit: 5 },
@@ -256,6 +299,46 @@ export function StaffHomeScreen() {
               variant="secondary"
               leftIcon={<Sparkles size={16} color={theme.colors.primary} />}
               onPress={() => router.push('/(staff)/services' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageResources ? (
+            <SMSButton
+              testID="sa-open-resources-button"
+              title="Resource Management"
+              variant="secondary"
+              leftIcon={<Armchair size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/resources' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageCustomers ? (
+            <SMSButton
+              testID="sa-open-customers-button"
+              title="Customers"
+              variant="secondary"
+              leftIcon={<Users size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/(tabs)/customers')}
+              fullWidth
+            />
+          ) : null}
+          {canManageCustomerSegments ? (
+            <SMSButton
+              testID="sa-open-customer-segments-button"
+              title="Customer Segments"
+              variant="secondary"
+              leftIcon={<Layers size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/customers/segments' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageLeads ? (
+            <SMSButton
+              testID="sa-open-leads-button"
+              title="Lead Management"
+              variant="secondary"
+              leftIcon={<Target size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/leads' as never)}
               fullWidth
             />
           ) : null}
@@ -436,6 +519,46 @@ export function StaffHomeScreen() {
             fullWidth
           />
         ) : null}
+        {canManageResources ? (
+          <SMSButton
+            testID="staff-home-resources-button"
+            title="Resource Management"
+            variant="secondary"
+            leftIcon={<Armchair size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/resources' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageCustomers ? (
+          <SMSButton
+            testID="staff-home-customers-button"
+            title="Customers"
+            variant="secondary"
+            leftIcon={<Users size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/(tabs)/customers')}
+            fullWidth
+          />
+        ) : null}
+        {canManageCustomerSegments ? (
+          <SMSButton
+            testID="staff-home-customer-segments-button"
+            title="Customer Segments"
+            variant="secondary"
+            leftIcon={<Layers size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/customers/segments' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canManageLeads ? (
+          <SMSButton
+            testID="staff-home-leads-button"
+            title="Lead Management"
+            variant="secondary"
+            leftIcon={<Target size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/leads' as never)}
+            fullWidth
+          />
+        ) : null}
         {isServiceStaffOnly && can('staff_leave.view') ? (
           <SMSButton
             testID="staff-home-my-leave-button"
@@ -569,9 +692,38 @@ export function StaffMoreScreen() {
       ],
       requiredPermission: 'addons.view',
     });
+  const canManageResources = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+    ],
+    requiredPermission: 'resource.view',
+  });
   const canSeeCalendar = canAny(['appointments.view', 'staff_schedule.view']);
   const canSeeQueue = canAny(['appointments.view', 'pos.view']);
   const canSeeCustomers = canAny(['customers.view']);
+  const canSeeCustomerSegments = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'customer_crm.segments_view',
+  });
+  const canSeeLeads = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+      OFFICIAL_ROLE_SLUGS.MARKETING_MANAGER,
+    ],
+    requiredPermission: 'leads.view',
+  });
   const isServiceStaffOnly =
     canAccessRoute({ allowedRoles: [OFFICIAL_ROLE_SLUGS.SERVICE_STAFF] }) &&
     !canAccessRoute({
@@ -714,6 +866,42 @@ export function StaffMoreScreen() {
                 onPress={() => router.push('/(staff)/services' as never)}
               />
             ) : null}
+            {canManageResources ? (
+              <SMSMenuItem
+                testID="more-sa-resources-button"
+                title="Resource Management"
+                subtitle="Resource types, physical stations, blocks & maintenance"
+                icon={({ color, size }) => <Armchair size={size} color={color} />}
+                onPress={() => router.push('/(staff)/resources' as never)}
+              />
+            ) : null}
+            {canSeeCustomers ? (
+              <SMSMenuItem
+                testID="more-sa-customers-button"
+                title="Customers"
+                subtitle="Profiles, loyalty consent & client CRM"
+                icon={({ color, size }) => <Users size={size} color={color} />}
+                onPress={() => router.push('/(staff)/(tabs)/customers')}
+              />
+            ) : null}
+            {canSeeCustomerSegments ? (
+              <SMSMenuItem
+                testID="more-sa-customer-segments-button"
+                title="Customer Segments"
+                subtitle="Dynamic rule audiences & curated lists"
+                icon={({ color, size }) => <Layers size={size} color={color} />}
+                onPress={() => router.push('/(staff)/customers/segments' as never)}
+              />
+            ) : null}
+            {canSeeLeads ? (
+              <SMSMenuItem
+                testID="more-sa-leads-button"
+                title="Lead Management"
+                subtitle="Capture inquiries, Kanban pipeline & conversions"
+                icon={({ color, size }) => <Target size={size} color={color} />}
+                onPress={() => router.push('/(staff)/leads' as never)}
+              />
+            ) : null}
           </>
         ) : (
           <>
@@ -833,6 +1021,24 @@ export function StaffMoreScreen() {
                 onPress={() => router.push('/(staff)/(tabs)/customers')}
               />
             ) : null}
+            {canSeeCustomerSegments ? (
+              <SMSMenuItem
+                testID="more-customer-segments-button"
+                title="Customer Segments"
+                subtitle="Dynamic rule audiences & curated outreach lists"
+                icon={({ color, size }) => <Layers size={size} color={color} />}
+                onPress={() => router.push('/(staff)/customers/segments' as never)}
+              />
+            ) : null}
+            {canSeeLeads ? (
+              <SMSMenuItem
+                testID="more-leads-button"
+                title="Lead Management"
+                subtitle="Dashboard, follow-up queue & lead conversions"
+                icon={({ color, size }) => <Target size={size} color={color} />}
+                onPress={() => router.push('/(staff)/leads' as never)}
+              />
+            ) : null}
 
             {canManageAttendance ? (
               <SMSMenuItem
@@ -896,6 +1102,15 @@ export function StaffMoreScreen() {
                 subtitle="Service extras, checkout upsells, service rules & commissions"
                 icon={({ color, size }) => <Layers size={size} color={color} />}
                 onPress={() => router.push('/(staff)/addons' as never)}
+              />
+            ) : null}
+            {canManageResources ? (
+              <SMSMenuItem
+                testID="more-resources-button"
+                title="Resource Management"
+                subtitle="Resource types, physical stations, blocks & maintenance"
+                icon={({ color, size }) => <Armchair size={size} color={color} />}
+                onPress={() => router.push('/(staff)/resources' as never)}
               />
             ) : null}
             {isServiceStaffOnly && can('staff_leave.view') ? (
