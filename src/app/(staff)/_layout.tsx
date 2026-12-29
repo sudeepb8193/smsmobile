@@ -6,6 +6,8 @@ export default function StaffLayout() {
     <StaffProtectedGate>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="appointments/index" />
+        <Stack.Screen name="appointments/my" />
         <Stack.Screen name="appointments/new" />
         <Stack.Screen name="appointments/[id]" />
         <Stack.Screen name="customers/[id]" />

@@ -543,4 +543,47 @@ export const queryKeys = {
     lookups: (orgId?: string | null, branchId?: string | null) =>
       [...queryKeys.leads.all, 'lookups', orgId ?? 'default', branchId ?? 'all'] as const,
   },
+  appointments: {
+    all: ['appointments'] as const,
+    list: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'list', orgId ?? 'default', params ?? {}] as const,
+    my: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'my', orgId ?? 'default', params ?? {}] as const,
+    summary: (orgId?: string | null, branchId?: string | null) =>
+      [...queryKeys.appointments.all, 'summary', orgId ?? 'default', branchId ?? 'all'] as const,
+    detail: (orgId?: string | null, id?: string | null) =>
+      [...queryKeys.appointments.all, 'detail', orgId ?? 'default', id ?? ''] as const,
+    policies: (orgId?: string | null, branchId?: string | null) =>
+      [...queryKeys.appointments.all, 'policies', orgId ?? 'default', branchId ?? 'org'] as const,
+    contextCustomers: (orgId?: string | null, search?: string) =>
+      [...queryKeys.appointments.all, 'customers', orgId ?? 'default', search ?? ''] as const,
+    contextServices: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'services', orgId ?? 'default', params ?? {}] as const,
+    contextStaff: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'staff', orgId ?? 'default', params ?? {}] as const,
+    contextAddons: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'addons', orgId ?? 'default', params ?? {}] as const,
+    contextResources: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'resources', orgId ?? 'default', params ?? {}] as const,
+    wizardSlots: (orgId?: string | null, payload?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'wizardSlots', orgId ?? 'default', payload ?? {}] as const,
+    rescheduleSlots: (orgId?: string | null, apptId?: string | null, date?: string, anyStaff?: boolean, isPortal?: boolean) =>
+      [
+        ...queryKeys.appointments.all,
+        'rescheduleSlots',
+        orgId ?? 'default',
+        apptId ?? '',
+        date ?? '',
+        Boolean(anyStaff),
+        Boolean(isPortal),
+      ] as const,
+    portalList: (orgId?: string | null, params?: Record<string, unknown>) =>
+      [...queryKeys.appointments.all, 'portalList', orgId ?? 'default', params ?? {}] as const,
+    portalDetail: (orgId?: string | null, id?: string | null) =>
+      [...queryKeys.appointments.all, 'portalDetail', orgId ?? 'default', id ?? ''] as const,
+    portalBranches: (orgId?: string | null) =>
+      [...queryKeys.appointments.all, 'portalBranches', orgId ?? 'default'] as const,
+    lookups: (orgId?: string | null, branchId?: string | null) =>
+      [...queryKeys.appointments.all, 'lookups', orgId ?? 'default', branchId ?? 'all'] as const,
+  },
 } as const;

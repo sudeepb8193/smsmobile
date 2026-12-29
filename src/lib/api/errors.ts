@@ -96,7 +96,10 @@ export function normalizeApiError(error: unknown): SmsApiError {
             ? 'RATE_LIMIT_EXCEEDED'
             : 'SERVER_ERROR');
 
-    const details = body?.error?.details;
+    const rawError = body?.error as (Record<string, unknown> & { details?: unknown; alternatives?: unknown }) | undefined;
+    const details =
+      rawError?.details ??
+      (rawError?.alternatives ? { alternatives: rawError.alternatives } : undefined);
     const detailsMsg = extractMessageFromDetails(details);
     const baseMsg =
       body?.error?.message ||

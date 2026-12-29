@@ -1,7 +1,10 @@
 import { useRouter } from 'expo-router';
 import { SMSButton, SMSSkeletonCard } from '@/components/ui';
-import { SMSEmptyState } from '@/components/feedback';
 import { FeaturePlaceholderScreen } from '@/features/auth';
+import {
+  PortalAppointmentsScreen,
+  PortalNewBookingScreen,
+} from '@/features/appointments';
 
 export function CustomerHomeScreen() {
   const router = useRouter();
@@ -9,45 +12,25 @@ export function CustomerHomeScreen() {
     <FeaturePlaceholderScreen
       title="Welcome to SalonFlow"
       moduleTag="Customer Portal"
-      description="Customer home screen placeholder. Service discovery and featured branches arrive in Phase 2+."
+      description="Discover services and book your next salon appointment in real time."
     >
       <SMSSkeletonCard style={{ marginBottom: 14 }} />
-      <SMSButton title="Start Booking Flow" variant="primary" onPress={() => router.push('/(customer)/book/service')} fullWidth />
-    </FeaturePlaceholderScreen>
-  );
-}
-
-export function CustomerAppointmentsScreen() {
-  const router = useRouter();
-  return (
-    <FeaturePlaceholderScreen
-      title="My Appointments"
-      moduleTag="Customer Bookings"
-      description="Customer upcoming and past appointments placeholder."
-    >
-      <SMSEmptyState
-        title="No Bookings Yet"
-        description="Book your next salon session from the booking flow."
-        actionLabel="Book Service"
-        onAction={() => router.push('/(customer)/book/service')}
+      <SMSButton
+        title="Book Appointment"
+        variant="primary"
+        onPress={() => router.push('/(customer)/book/service')}
+        fullWidth
       />
     </FeaturePlaceholderScreen>
   );
 }
 
+export function CustomerAppointmentsScreen() {
+  return <PortalAppointmentsScreen />;
+}
+
 export function BookServiceScreen() {
-  const router = useRouter();
-  return (
-    <FeaturePlaceholderScreen
-      title="Choose Service"
-      subtitle="Step 1 of 5 • Booking"
-      moduleTag="Booking Flow"
-      onBackPress={() => router.back()}
-      description="Customer booking step 1 placeholder (service & add-ons selection)."
-    >
-      <SMSButton title="Next: Choose Stylist" onPress={() => router.push('/(customer)/book/staff')} fullWidth />
-    </FeaturePlaceholderScreen>
-  );
+  return <PortalNewBookingScreen />;
 }
 
 export function BookStaffScreen() {

@@ -206,6 +206,24 @@ export function StaffHomeScreen() {
     ],
     requiredPermission: 'leads.view',
   });
+  const canManageAppointments = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+    ],
+    requiredPermission: 'appointments.view',
+  });
+  const canViewMyAppointments = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+    ],
+    requiredAnyPermissions: ['appointments.view', 'appointments.view_own'],
+  });
 
   const saOrgsQuery = useSuperAdminOrganisationsQuery(
     { search: '', status: 'all', plan: 'all', operatingMode: 'all', page: 1, limit: 5 },
@@ -339,6 +357,16 @@ export function StaffHomeScreen() {
               variant="secondary"
               leftIcon={<Target size={16} color={theme.colors.primary} />}
               onPress={() => router.push('/(staff)/leads' as never)}
+              fullWidth
+            />
+          ) : null}
+          {canManageAppointments ? (
+            <SMSButton
+              testID="sa-open-appointments-button"
+              title="Appointments"
+              variant="secondary"
+              leftIcon={<CalendarDays size={16} color={theme.colors.primary} />}
+              onPress={() => router.push('/(staff)/appointments' as never)}
               fullWidth
             />
           ) : null}
@@ -559,6 +587,26 @@ export function StaffHomeScreen() {
             fullWidth
           />
         ) : null}
+        {canManageAppointments ? (
+          <SMSButton
+            testID="staff-home-appointments-button"
+            title="Appointment Management"
+            variant="secondary"
+            leftIcon={<CalendarDays size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/appointments' as never)}
+            fullWidth
+          />
+        ) : null}
+        {canViewMyAppointments ? (
+          <SMSButton
+            testID="staff-home-my-appointments-button"
+            title="My Appointments"
+            variant="secondary"
+            leftIcon={<CalendarCheck2 size={16} color={theme.colors.primary} />}
+            onPress={() => router.push('/(staff)/appointments/my' as never)}
+            fullWidth
+          />
+        ) : null}
         {isServiceStaffOnly && can('staff_leave.view') ? (
           <SMSButton
             testID="staff-home-my-leave-button"
@@ -702,7 +750,25 @@ export function StaffMoreScreen() {
     ],
     requiredPermission: 'resource.view',
   });
-  const canSeeCalendar = canAny(['appointments.view', 'staff_schedule.view']);
+  const canSeeCalendar = canAny(['appointments.view', 'appointments.view_own', 'staff_schedule.view']);
+  const canManageAppointments = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SUPER_ADMIN,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+    ],
+    requiredPermission: 'appointments.view',
+  });
+  const canViewMyAppointments = canAccessRoute({
+    allowedRoles: [
+      OFFICIAL_ROLE_SLUGS.SERVICE_STAFF,
+      OFFICIAL_ROLE_SLUGS.OWNER,
+      OFFICIAL_ROLE_SLUGS.BRANCH_MANAGER,
+      OFFICIAL_ROLE_SLUGS.FRONT_DESK,
+    ],
+    requiredAnyPermissions: ['appointments.view', 'appointments.view_own'],
+  });
   const canSeeQueue = canAny(['appointments.view', 'pos.view']);
   const canSeeCustomers = canAny(['customers.view']);
   const canSeeCustomerSegments = canAccessRoute({
@@ -902,6 +968,15 @@ export function StaffMoreScreen() {
                 onPress={() => router.push('/(staff)/leads' as never)}
               />
             ) : null}
+            {canManageAppointments ? (
+              <SMSMenuItem
+                testID="more-sa-appointments-button"
+                title="Appointment Management"
+                subtitle="Multi-service bookings, check-in, rescheduling & policies"
+                icon={({ color, size }) => <CalendarDays size={size} color={color} />}
+                onPress={() => router.push('/(staff)/appointments' as never)}
+              />
+            ) : null}
           </>
         ) : (
           <>
@@ -995,11 +1070,31 @@ export function StaffMoreScreen() {
               />
             ) : null}
 
+            {canManageAppointments ? (
+              <SMSMenuItem
+                testID="more-appointments-button"
+                title="Appointment Management"
+                subtitle="Bookings, check-in, rescheduling, no-show & policies"
+                icon={({ color, size }) => <CalendarDays size={size} color={color} />}
+                onPress={() => router.push('/(staff)/appointments' as never)}
+              />
+            ) : null}
+
+            {canViewMyAppointments ? (
+              <SMSMenuItem
+                testID="more-my-appointments-button"
+                title="My Appointments"
+                subtitle="Your assigned bookings & service progress"
+                icon={({ color, size }) => <CalendarCheck2 size={size} color={color} />}
+                onPress={() => router.push('/(staff)/appointments/my' as never)}
+              />
+            ) : null}
+
             {canSeeCalendar ? (
               <SMSMenuItem
                 testID="more-calendar-button"
-                title="Appointments"
-                icon={({ color, size }) => <CalendarDays size={size} color={color} />}
+                title="Calendar"
+                icon={({ color, size }) => <CalendarRange size={size} color={color} />}
                 onPress={() => router.push('/(staff)/(tabs)/calendar')}
               />
             ) : null}
