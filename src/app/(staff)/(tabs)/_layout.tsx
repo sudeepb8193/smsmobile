@@ -7,7 +7,7 @@ export default function StaffTabsLayout() {
   const theme = useSmsTheme();
   const { canAny } = usePermission();
 
-  const canSeeCalendar = canAny(['appointments.view', 'staff_schedule.view']);
+  const canSeeCalendar = canAny(['appointments.view', 'appointments.view_own', 'staff_schedule.view']);
   const canSeeQueue = canAny(['appointments.view', 'pos.view']);
   const canSeeCustomers = canAny(['customers.view']);
 
